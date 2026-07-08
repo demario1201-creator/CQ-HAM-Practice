@@ -331,6 +331,7 @@ button{font-family:inherit;cursor:pointer;border:none;outline:none}
   background:#050A0F;
   border-radius:6px;padding:.6rem;margin-bottom:.8rem;
   border:2px solid #1A1A1A;
+  position:relative;overflow:hidden;
   box-shadow:
     inset 0 2px 8px rgba(0,0,0,.8),
     inset 0 0 3px rgba(0,255,136,.04),
@@ -630,7 +631,6 @@ body.tx-active::before{
 @keyframes blink{50%{opacity:0}}
 
 /* ===== LCD Screen Enhancement ===== */
-.radio-screen{position:relative;overflow:hidden}
 .radio-screen::before{
   content:'';position:absolute;top:0;left:0;right:0;bottom:0;
   background:repeating-linear-gradient(
@@ -690,6 +690,114 @@ body.tx-active::before{
 /* ===== Morse Subtitle ===== */
 .morse-subtitle{font-family:var(--font-mono);font-size:.55rem;color:var(--muted);letter-spacing:.15em;opacity:.5;margin-top:2px}
 
+/* ===== Morse Arena Styles ===== */
+.morse-modes{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-bottom:2rem}
+.morse-mode-card{padding:1.5rem;background:var(--bg2);border-radius:12px;cursor:pointer;transition:all .3s;border:1px solid var(--rule2)}
+.morse-mode-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 8px 24px rgba(0,255,136,0.15)}
+.morse-mode-card.featured{background:linear-gradient(135deg,rgba(0,255,136,0.08),rgba(0,212,255,0.08));border-color:var(--accent)}
+.morse-mode-icon{font-size:2.5rem;margin-bottom:.5rem;text-align:center}
+.morse-mode-title{font-size:1.2rem;font-weight:700;margin-bottom:.3rem;text-align:center;color:var(--ink)}
+.morse-mode-desc{font-size:.85rem;color:var(--muted);text-align:center}
+
+.morse-stats-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.morse-stat-item{text-align:center;padding:1rem;background:var(--bg2);border-radius:8px;border:1px solid var(--rule2)}
+.morse-stat-value{font-size:2rem;font-weight:700;color:var(--accent);font-family:var(--font-mono)}
+.morse-stat-label{font-size:.8rem;color:var(--muted);margin-top:.3rem}
+
+.arena-settings{display:flex;gap:1rem;justify-content:center;margin-bottom:1.5rem;flex-wrap:wrap}
+.arena-display{text-align:center;padding:2rem;background:var(--bg3);border-radius:12px;margin-bottom:1.5rem;border:1px solid var(--rule2)}
+.arena-timer{font-size:4rem;font-weight:700;color:var(--accent);font-family:var(--font-mono);margin-bottom:.5rem;text-shadow:0 0 20px var(--accent-glow)}
+.arena-timer.danger{color:var(--red);text-shadow:0 0 20px rgba(255,107,107,0.5)}
+.arena-timer.warning{color:var(--amber);text-shadow:0 0 20px rgba(255,184,0,0.4)}
+.arena-score,.arena-stats{font-size:1rem;color:var(--accent2);font-family:var(--font-mono);margin-top:.5rem}
+.arena-morse-display{font-size:2rem;font-family:var(--font-mono);color:var(--muted);margin-top:1rem;min-height:3rem}
+
+.arena-input-area{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap}
+.arena-input-area .morse-input{width:200px}
+
+/* ===== Morse Chart Enhanced ===== */
+.morse-chart-toolbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
+.morse-chart-search{flex:1;min-width:150px;padding:.5rem .8rem;border:1px solid var(--rule2);border-radius:6px;background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:.85rem}
+.morse-chart-search:focus{border-color:var(--accent);outline:none;box-shadow:0 0 8px var(--accent-glow)}
+.morse-char-cell{padding:.6rem .3rem;background:var(--bg);border-radius:6px;text-align:center;border:1px solid var(--rule2);cursor:pointer;transition:all .2s;position:relative}
+.morse-char-cell:hover{border-color:var(--accent);transform:translateY(-2px)}
+.morse-char-cell.playing{border-color:var(--accent);box-shadow:0 0 12px var(--accent-glow);background:rgba(0,255,136,0.06)}
+.morse-char-cell .char{font-size:1.3rem;font-weight:700;color:var(--ink)}
+.morse-char-cell .code{font-family:var(--font-mono);font-size:.85rem;color:var(--accent);margin-top:.2rem}
+.morse-char-cell .code.num{color:var(--accent2)}
+.morse-char-cell .code.punct{color:var(--amber)}
+.morse-char-cell .len{position:absolute;top:2px;left:4px;font-size:.55rem;color:var(--muted);font-family:var(--font-mono)}
+
+/* ===== Morse Mnemonic Cards ===== */
+.mnemonic-concepts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.mnemonic-concept-card{padding:1rem;background:var(--bg2);border-radius:8px;border:1px solid var(--rule2)}
+.mnemonic-concept-card .title{font-size:.9rem;font-weight:700;color:var(--accent);margin-bottom:.5rem}
+.mnemonic-concept-card .demo{font-family:var(--font-mono);font-size:.8rem;color:var(--muted);margin-top:.3rem}
+.mnemonic-index{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1rem}
+.mnemonic-index-btn{width:30px;height:30px;border-radius:4px;border:1px solid var(--rule2);background:var(--bg);color:var(--muted);font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s}
+.mnemonic-index-btn.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.mnemonic-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8rem}
+.mnemonic-card{padding:1rem;background:var(--bg2);border-radius:8px;border:1px solid var(--rule2);transition:all .2s;cursor:pointer}
+.mnemonic-card:hover{border-color:var(--accent)}
+.mnemonic-card.active{border-color:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
+.mnemonic-card .char-row{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.mnemonic-card .big-char{font-size:1.8rem;font-weight:700;color:var(--ink)}
+.mnemonic-card .char-code{font-family:var(--font-mono);font-size:1rem;color:var(--accent)}
+.mnemonic-card .hint{font-size:.8rem;color:var(--accent2);margin-bottom:.2rem}
+.mnemonic-card .imagery{font-size:.75rem;color:var(--muted);line-height:1.4}
+.mnemonic-family{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.5rem}
+.mnemonic-family-card{padding:1rem;background:var(--bg2);border-radius:8px;border:1px solid var(--rule2)}
+.mnemonic-family-card .fam-title{font-size:.85rem;font-weight:700;color:var(--accent2);margin-bottom:.5rem}
+.mnemonic-family-card .fam-chars{display:flex;flex-wrap:wrap;gap:.3rem}
+.mnemonic-family-card .fam-char{padding:.2rem .5rem;background:var(--bg);border-radius:4px;font-family:var(--font-mono);font-size:.8rem;color:var(--accent)}
+.mnemonic-family-card .fam-char span{display:block;font-size:.65rem;color:var(--muted)}
+
+/* ===== Morse Practice Terminal ===== */
+.practice-terminal{background:#0A0F0A;border:1px solid #1A3A1A;border-radius:8px;padding:1.5rem;margin-bottom:1rem;font-family:var(--font-mono)}
+.practice-terminal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;font-size:.8rem;color:var(--muted)}
+.practice-terminal-header .level{color:var(--accent);font-weight:700}
+.practice-target{font-size:1.5rem;letter-spacing:.3rem;text-align:center;padding:1rem;min-height:3rem}
+.practice-target .done{color:var(--accent);text-shadow:0 0 8px var(--accent-glow)}
+.practice-target .current{color:var(--accent);animation:wrongShake .4s infinite;outline:2px solid var(--accent);border-radius:4px}
+.practice-target .pending{color:#333}
+.practice-target .morse-sub{font-size:.7rem;letter-spacing:.1rem;color:var(--muted);margin-top:.2rem}
+.practice-buffer{text-align:center;font-size:1.2rem;color:var(--accent2);min-height:2rem;margin-top:.5rem}
+.practice-buffer .cursor{display:inline-block;width:8px;height:1.2rem;background:var(--accent);animation:caret 1s steps(2) infinite;vertical-align:middle}
+@keyframes caret{0%,50%{opacity:1}51%,100%{opacity:0}}
+.practice-stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:1rem}
+.practice-stat-box{text-align:center;padding:.6rem;background:var(--bg2);border-radius:6px;border:1px solid var(--rule2)}
+.practice-stat-box .val{font-size:1.3rem;font-weight:700;color:var(--accent);font-family:var(--font-mono)}
+.practice-stat-box .lbl{font-size:.7rem;color:var(--muted);margin-top:.2rem}
+
+/* ===== Virtual Morse Key ===== */
+.morse-key{width:120px;height:120px;border-radius:50%;border:2px solid var(--rule2);background:radial-gradient(circle at 35% 35%,var(--bg2),var(--bg3));display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;user-select:none;transition:all .1s;position:relative;margin:0 auto}
+.morse-key:active,.morse-key.pressed{transform:scale(.95);border-color:var(--accent);box-shadow:0 0 20px var(--accent-glow),inset 0 0 15px rgba(0,255,136,0.1)}
+.morse-key .key-icon{font-size:1.5rem;color:var(--accent);margin-bottom:.2rem}
+.morse-key .key-label{font-size:.7rem;color:var(--muted);font-family:var(--font-mono)}
+.morse-key.disabled{opacity:.4;cursor:not-allowed}
+.morse-key-hint{text-align:center;font-size:.75rem;color:var(--muted);margin-top:.5rem;font-family:var(--font-mono)}
+
+/* ===== Morse Simulator ===== */
+.sim-layout{display:grid;grid-template-columns:1fr 280px;gap:1rem}
+.sim-decoded{background:#0A0F0A;border:1px solid #1A3A1A;border-radius:8px;padding:1.5rem;min-height:80px;font-family:var(--font-mono);font-size:1.5rem;color:var(--accent);text-shadow:0 0 8px var(--accent-glow);word-break:break-all}
+.sim-raw{background:var(--bg2);border:1px solid var(--rule2);border-radius:6px;padding:.8rem;font-family:var(--font-mono);font-size:.85rem;color:var(--accent2);min-height:40px;word-break:break-all;margin-top:.5rem}
+.sim-log{background:var(--bg2);border:1px solid var(--rule2);border-radius:8px;padding:.8rem;max-height:300px;overflow-y:auto;font-family:var(--font-mono);font-size:.75rem}
+.sim-log-entry{padding:.2rem 0;border-bottom:1px solid var(--rule);color:var(--muted)}
+.sim-log-entry .ts{color:var(--accent2);margin-right:.3rem}
+.sim-log-entry .type{font-weight:700;margin-right:.3rem}
+.sim-log-entry .type.DOT{color:var(--accent)}
+.sim-log-entry .type.DASH{color:var(--accent2)}
+.sim-log-entry .type.CHAR{color:var(--amber)}
+.sim-log-entry .type.WORD{color:var(--green)}
+.sim-log-entry.current{color:var(--ink);background:rgba(0,255,136,0.04)}
+
+@media(max-width:768px){
+  .mnemonic-concepts{grid-template-columns:1fr}
+  .mnemonic-family{grid-template-columns:repeat(2,1fr)}
+  .sim-layout{grid-template-columns:1fr}
+  .practice-stats-row{grid-template-columns:repeat(2,1fr)}
+}
+
 /* ===== Propagation Visualization ===== */
 .propagation-viz{position:relative;width:200px;height:100px;margin:0 auto 1rem}
 .propagation-viz svg{width:100%;height:100%}
@@ -730,6 +838,8 @@ body.tx-active::before{
 /* ===== Responsive ===== */
 @media(max-width:768px){
   .home-stats{grid-template-columns:repeat(2,1fr)}
+  .home-stat{padding:.8rem .5rem}
+  .home-stat-num{font-size:1.2rem}
   .radio-layout{flex-direction:column;align-items:center}
   .radio-info{max-width:100%;width:100%}
   .qso-layout{flex-direction:column;align-items:center}
@@ -784,6 +894,7 @@ body.tx-active::before{
   .home-stats{grid-template-columns:1fr}
 }
 </style>
+<script>/* lucide.min.js inlined - see CQ-HAM-Practice.html for full content, CDN fallback below */</script>
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 </head>
 <body>
@@ -808,6 +919,7 @@ body.tx-active::before{
       <button class="nav-btn" data-route="theory" onclick="App.navigate('theory')">理论</button>
       <button class="nav-btn" data-route="radio" onclick="App.navigate('radio')">电台</button>
       <button class="nav-btn" data-route="qso" onclick="App.navigate('qso')">通联</button>
+      <button class="nav-btn" data-route="morse" onclick="App.navigate('morse')">摩斯</button>
       <button class="nav-btn" data-route="leaderboard" onclick="App.navigate('leaderboard')">排行</button>
     </nav>
   </div>
@@ -858,6 +970,15 @@ body.tx-active::before{
         <div class="entry-card-title">通联模拟</div>
       <div class="entry-card-desc">模拟真实通联对话</div>
       <div class="morse-subtitle">-- --- .-. ... .</div>
+    </div>
+    
+    <!-- Morse Arena Entry -->
+    <div class="entry-card hud-card" onclick="App.navigate('morse')" style="grid-column:span 3">
+        <div class="entry-card-icon"><span class="icon icon-xl icon-accent"><i data-lucide="activity"></i></span></div>
+        <div class="entry-card-title">摩斯码竞技</div>
+      <div class="entry-card-desc">字符学习 · 速记技巧 · 限时挑战</div>
+      <div class="morse-subtitle">-- --- .-. ... . / .- .-. . -. .-</div>
+      <span class="entry-card-badge" style="background:var(--accent2);color:#fff">DLC</span>
     </div>
   </div>
   <div class="home-stats" id="home-stats"></div>
@@ -1057,6 +1178,100 @@ body.tx-active::before{
   </div>
 </div>
 
+<!-- MORSE VIEW -->
+<div class="view" id="view-morse">
+  <div class="section">
+    <h2 class="section-title">摩斯电码竞技场</h2>
+    <p class="section-desc">从基础字符到实战速记，全方位提升你的CW能力</p>
+    
+    <div class="morse-modes">
+      <div class="morse-mode-card" onclick="App.navigate('morse/learn')">
+        <div class="morse-mode-icon"><span class="icon icon-accent"><i data-lucide="book-open"></i></span></div>
+        <div class="morse-mode-title">学习模式</div>
+        <div class="morse-mode-desc">字符对照表 · 速记技巧 · 分级练习</div>
+      </div>
+      <div class="morse-mode-card featured" onclick="App.navigate('morse/arena')">
+        <div class="morse-mode-icon"><span class="icon icon-accent"><i data-lucide="zap"></i></span></div>
+        <div class="morse-mode-title">限时挑战</div>
+        <div class="morse-mode-desc">60秒极限挑战，冲刺高分记录</div>
+      </div>
+    </div>
+    
+    <div class="morse-stats-panel">
+      <div class="morse-stat-item">
+        <div class="morse-stat-value" id="morse-total-correct">0</div>
+        <div class="morse-stat-label">累计正确</div>
+      </div>
+      <div class="morse-stat-item">
+        <div class="morse-stat-value" id="morse-best-wpm">0</div>
+        <div class="morse-stat-label">最佳WPM</div>
+      </div>
+      <div class="morse-stat-item">
+        <div class="morse-stat-value" id="morse-best-score">0</div>
+        <div class="morse-stat-label">最高分数</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MORSE LEARN VIEW -->
+<div class="view" id="view-morse-learn">
+  <div class="section">
+    <h2 class="section-title">学习模式</h2>
+    
+    <div class="tabs" id="morse-learn-tabs">
+      <div class="tab active" data-tab="table">字符对照表</div>
+      <div class="tab" data-tab="tips">速记技巧</div>
+      <div class="tab" data-tab="practice">分级练习</div>
+      <div class="tab" data-tab="simulator">模拟输入</div>
+    </div>
+    
+    <div id="morse-tab-table" class="tab-content active"></div>
+    <div id="morse-tab-tips" class="tab-content"></div>
+    <div id="morse-tab-practice" class="tab-content"></div>
+    <div id="morse-tab-simulator" class="tab-content"></div>
+  </div>
+</div>
+
+<!-- MORSE ARENA VIEW -->
+<div class="view" id="view-morse-arena">
+  <div class="section">
+    <h2 class="section-title">限时挑战</h2>
+    <p class="section-desc">60秒内尽可能多地正确识别摩斯码，挑战你的极限</p>
+    
+    <div class="arena-settings">
+      <select class="filter-select" id="arena-wpm">
+        <option value="10">10 WPM</option>
+        <option value="15" selected>15 WPM</option>
+        <option value="20">20 WPM</option>
+        <option value="25">25 WPM</option>
+      </select>
+      <select class="filter-select" id="arena-charset">
+        <option value="letters">字母</option>
+        <option value="numbers">数字</option>
+        <option value="mixed" selected>混合</option>
+      </select>
+    </div>
+    
+    <div class="arena-display">
+      <div class="arena-timer" id="arena-timer">60</div>
+      <div class="arena-score">分数: <span id="arena-score">0</span></div>
+      <div class="arena-stats">正确: <span id="arena-correct">0</span> / <span id="arena-total">0</span></div>
+      <div class="arena-morse-display" id="arena-morse-display">准备开始...</div>
+    </div>
+    
+    <div class="arena-input-area">
+      <input class="morse-input" id="arena-input" placeholder="输入听到的字符..." disabled onkeyup="MorseModule.checkArenaAnswer(event)">
+      <button class="btn btn-primary" id="arena-start-btn" onclick="MorseModule.startArena()">开始挑战</button>
+    </div>
+    
+    <div class="card" style="margin-top:1.5rem">
+      <div class="card-label">历史最佳记录</div>
+      <div id="arena-best-record" style="padding:.5rem;text-align:center;color:var(--muted)">暂无记录</div>
+    </div>
+  </div>
+</div>
+
 <!-- LEADERBOARD VIEW -->
 <div class="view" id="view-leaderboard">
   <div class="section">
@@ -1065,6 +1280,7 @@ body.tx-active::before{
       <div class="tab active" data-lb-tab="week">本周</div>
       <div class="tab" data-lb-tab="month">本月</div>
       <div class="tab" data-lb-tab="qso">通联记录</div>
+      <div class="tab" data-lb-tab="morse">摩斯竞技</div>
     </div>
     <div id="leaderboard-content"></div>
   </div>
@@ -1103,7 +1319,190 @@ body.tx-active::before{
 </div>
 
 <script>
-/* ===== App Core ===== */
+var Store = {
+  KEY_PREFIX: 'cqham_',
+  
+  init: function() {},
+  
+  get: function(key) {
+    try {
+      var v = localStorage.getItem(this.KEY_PREFIX + key);
+      return v ? JSON.parse(v) : null;
+    } catch(e) { return null; }
+  },
+  
+  set: function(key, value) {
+    try {
+      localStorage.setItem(this.KEY_PREFIX + key, JSON.stringify(value));
+    } catch(e) {}
+  },
+  
+  // Progress (per level)
+  getProgress: function(level) {
+    level = level || 'A';
+    var p = this.get('progress_' + level);
+    if (p) return p;
+    // Migrate old global data if exists
+    var old = this.get('progress');
+    if (old && old.totalAnswered) {
+      this.set('progress_A', old);
+      if (level === 'A') return old;
+    }
+    return { totalAnswered: 0, correctCount: 0, answeredQuestions: {} };
+  },
+  
+  saveProgress: function(progress, level) {
+    this.set('progress_' + (level || 'A'), progress);
+  },
+  
+  recordAnswer: function(questionId, isCorrect, level) {
+    level = level || App.currentLevel || 'A';
+    var p = this.getProgress(level);
+    if (!p.answeredQuestions[questionId]) {
+      p.answeredQuestions[questionId] = { correct: isCorrect, count: 1 };
+      p.totalAnswered++;
+      if (isCorrect) p.correctCount++;
+    } else {
+      p.answeredQuestions[questionId].count++;
+      p.answeredQuestions[questionId].correct = isCorrect;
+    }
+    this.saveProgress(p, level);
+    return p;
+  },
+  
+  // Error questions (per level)
+  getErrors: function(level) {
+    level = level || 'A';
+    var e = this.get('errors_' + level);
+    if (e) return e;
+    var old = this.get('errors');
+    if (old && Object.keys(old).length > 0) {
+      this.set('errors_A', old);
+      if (level === 'A') return old;
+    }
+    return {};
+  },
+  
+  addError: function(questionId, level) {
+    level = level || App.currentLevel || 'A';
+    var errors = this.getErrors(level);
+    if (!errors[questionId]) {
+      errors[questionId] = { count: 1, lastWrong: Date.now(), mastered: 0 };
+    } else {
+      errors[questionId].count++;
+      errors[questionId].lastWrong = Date.now();
+    }
+    this.set('errors_' + level, errors);
+  },
+  
+  removeError: function(questionId, level) {
+    level = level || App.currentLevel || 'A';
+    var errors = this.getErrors(level);
+    delete errors[questionId];
+    this.set('errors_' + level, errors);
+  },
+  
+  clearAllErrors: function(level) {
+    level = level || App.currentLevel || 'A';
+    this.set('errors_' + level, {});
+  },
+  
+  // Exam records
+  getExams: function() {
+    return this.get('exams') || [];
+  },
+  
+  addExam: function(record) {
+    var exams = this.getExams();
+    exams.push(record);
+    this.set('exams', exams);
+  },
+  
+  // Leaderboard (local)
+  getLeaderboard: function() {
+    return this.get('leaderboard') || [];
+  },
+  
+  addToLeaderboard: function(name, score, accuracy, type) {
+    var lb = this.getLeaderboard();
+    lb.push({ name: name, score: score, accuracy: accuracy, type: type || 'theory', date: Date.now() });
+    lb.sort(function(a, b) { return b.score - a.score; });
+    lb = lb.slice(0, 50); // Keep top 50
+    this.set('leaderboard', lb);
+  },
+  
+  getNickname: function() {
+    return this.get('nickname') || '';
+  },
+  
+  setNickname: function(name) {
+    this.set('nickname', name);
+  },
+  
+  // QSO records
+  getQsoRecords: function() {
+    return this.get('qsoRecords') || [];
+  },
+  
+  addQsoRecord: function(record) {
+    var records = this.getQsoRecords();
+    records.push(record);
+    this.set('qsoRecords', records);
+  },
+  
+  getBestQsoScore: function() {
+    var records = this.getQsoRecords();
+    if (records.length === 0) return 0;
+    return Math.max.apply(null, records.map(function(r) { return r.score; }));
+  },
+  
+  getQsoCount: function() {
+    return this.getQsoRecords().length;
+  },
+  
+  // Morse code progress
+  getMorseProgress: function() {
+    return this.get('morseProgress') || {
+      level1: { correct: 0, total: 0 },
+      level2: { correct: 0, total: 0 },
+      level3: { correct: 0, total: 0 },
+      totalCorrect: 0,
+      totalAttempts: 0
+    };
+  },
+  
+  saveMorseProgress: function(progress) {
+    this.set('morseProgress', progress);
+  },
+  
+  recordMorseAnswer: function(level, isCorrect) {
+    var p = this.getMorseProgress();
+    var key = 'level' + level;
+    if (!p[key]) p[key] = { correct: 0, total: 0 };
+    p[key].total++;
+    if (isCorrect) p[key].correct++;
+    p.totalAttempts++;
+    if (isCorrect) p.totalCorrect++;
+    this.saveMorseProgress(p);
+    return p;
+  },
+  
+  // Morse arena best score
+  getMorseBestScore: function() {
+    return this.get('morseBestScore') || { score: 0, wpm: 0, accuracy: 0, date: '' };
+  },
+  
+  saveMorseBestScore: function(record) {
+    var current = this.getMorseBestScore();
+    if (record.score > current.score) {
+      this.set('morseBestScore', record);
+    }
+  }
+};
+
+
+</script>
+<script>
 var App = {
   questions: [],
   questionBanks: {}, // { A: [...], B: [...], C: [...] }
@@ -1210,6 +1609,7 @@ var App = {
     var hash = window.location.hash.replace('#/', '') || '';
     var parts = hash.split('/');
     var mainRoute = parts[0];
+    var subRoute = parts[1] || '';
     
     // Hide all views
     var views = document.querySelectorAll('.view');
@@ -1224,6 +1624,7 @@ var App = {
     if (mainRoute === 'theory') viewId = 'view-theory';
     else if (mainRoute === 'radio') viewId = 'view-radio';
     else if (mainRoute === 'qso') viewId = 'view-qso';
+    else if (mainRoute === 'morse') viewId = subRoute ? 'view-morse-' + subRoute : 'view-morse';
     else if (mainRoute === 'leaderboard') viewId = 'view-leaderboard';
     
     var view = document.getElementById(viewId);
@@ -1237,6 +1638,7 @@ var App = {
     if (mainRoute === 'theory') TheoryModule.load();
     else if (mainRoute === 'radio') RadioModule.load();
     else if (mainRoute === 'qso') QsoModule.load();
+    else if (mainRoute === 'morse') MorseModule.load(subRoute);
     else if (mainRoute === 'leaderboard') LeaderboardModule.load();
     else if (mainRoute === '') this.updateHomeProgress();
     
@@ -1287,12 +1689,13 @@ var App = {
   },
 
   updateHomeProgress: function() {
-    var progress = this.store.getProgress();
+    var level = this.currentLevel || 'A';
+    var progress = this.store.getProgress(level);
     var pct = progress.totalAnswered > 0 ? Math.round(progress.correctCount / progress.totalAnswered * 100) : 0;
     var fill = document.getElementById('home-progress-fill');
     var text = document.getElementById('home-progress-text');
     if (fill) fill.style.width = pct + '%';
-    if (text) text.textContent = pct + '%';
+    if (text) text.textContent = level + '类 ' + pct + '%';
     
     // Update stats
     var statsEl = document.getElementById('home-stats');
@@ -1331,133 +1734,9 @@ var App = {
   }
 };
 
-/* ===== Store (localStorage) ===== */
-var Store = {
-  KEY_PREFIX: 'cqham_',
-  
-  init: function() {},
-  
-  get: function(key) {
-    try {
-      var v = localStorage.getItem(this.KEY_PREFIX + key);
-      return v ? JSON.parse(v) : null;
-    } catch(e) { return null; }
-  },
-  
-  set: function(key, value) {
-    try {
-      localStorage.setItem(this.KEY_PREFIX + key, JSON.stringify(value));
-    } catch(e) {}
-  },
-  
-  // Progress
-  getProgress: function() {
-    return this.get('progress') || {
-      totalAnswered: 0,
-      correctCount: 0,
-      answeredQuestions: {} // {questionId: {correct: bool, count: n}}
-    };
-  },
-  
-  saveProgress: function(progress) {
-    this.set('progress', progress);
-  },
-  
-  recordAnswer: function(questionId, isCorrect) {
-    var p = this.getProgress();
-    if (!p.answeredQuestions[questionId]) {
-      p.answeredQuestions[questionId] = { correct: isCorrect, count: 1 };
-      p.totalAnswered++;
-      if (isCorrect) p.correctCount++;
-    } else {
-      p.answeredQuestions[questionId].count++;
-      p.answeredQuestions[questionId].correct = isCorrect;
-    }
-    this.saveProgress(p);
-    return p;
-  },
-  
-  // Error questions
-  getErrors: function() {
-    return this.get('errors') || {}; // {questionId: {count: n, lastWrong: timestamp}}
-  },
-  
-  addError: function(questionId) {
-    var errors = this.getErrors();
-    if (!errors[questionId]) {
-      errors[questionId] = { count: 1, lastWrong: Date.now(), mastered: 0 };
-    } else {
-      errors[questionId].count++;
-      errors[questionId].lastWrong = Date.now();
-    }
-    this.set('errors', errors);
-  },
-  
-  removeError: function(questionId) {
-    var errors = this.getErrors();
-    delete errors[questionId];
-    this.set('errors', errors);
-  },
-  
-  clearAllErrors: function() {
-    this.set('errors', {});
-  },
-  
-  // Exam records
-  getExams: function() {
-    return this.get('exams') || [];
-  },
-  
-  addExam: function(record) {
-    var exams = this.getExams();
-    exams.push(record);
-    this.set('exams', exams);
-  },
-  
-  // Leaderboard (local)
-  getLeaderboard: function() {
-    return this.get('leaderboard') || [];
-  },
-  
-  addToLeaderboard: function(name, score, accuracy) {
-    var lb = this.getLeaderboard();
-    lb.push({ name: name, score: score, accuracy: accuracy, date: Date.now() });
-    lb.sort(function(a, b) { return b.accuracy - a.accuracy; });
-    lb = lb.slice(0, 50); // Keep top 50
-    this.set('leaderboard', lb);
-  },
-  
-  getNickname: function() {
-    return this.get('nickname') || '';
-  },
-  
-  setNickname: function(name) {
-    this.set('nickname', name);
-  },
-  
-  // QSO records
-  getQsoRecords: function() {
-    return this.get('qsoRecords') || [];
-  },
-  
-  addQsoRecord: function(record) {
-    var records = this.getQsoRecords();
-    records.push(record);
-    this.set('qsoRecords', records);
-  },
-  
-  getBestQsoScore: function() {
-    var records = this.getQsoRecords();
-    if (records.length === 0) return 0;
-    return Math.max.apply(null, records.map(function(r) { return r.score; }));
-  },
-  
-  getQsoCount: function() {
-    return this.getQsoRecords().length;
-  }
-};
 
-/* ===== Theory Module ===== */
+</script>
+<script>
 var TheoryModule = {
   currentTab: 'quiz',
   quizState: { mode: 'browse', currentIndex: 0, filterKp: '', selectedOptions: [], answered: false },
@@ -1583,7 +1862,7 @@ var TheoryModule = {
     var idx = this.quizState.currentIndex;
     if (idx >= questions.length) {
       // Practice complete
-      var p = Store.getProgress();
+      var p = Store.getProgress(App.currentLevel);
       var pct = Math.round((p.correctCount / Math.max(p.totalAnswered, 1)) * 100);
       container.innerHTML = '<div class="empty-state">' +
         '<div class="empty-state-icon">' + Icons.get('party-popper', 'icon-xxl icon-accent') + '</div>' +
@@ -1704,7 +1983,7 @@ var TheoryModule = {
       Store.addError(q.id);
     } else {
       // Check if mastered in error book
-      var errors = Store.getErrors();
+      var errors = Store.getErrors(App.currentLevel);
       if (errors[q.id]) {
         if (!errors[q.id].mastered) errors[q.id].mastered = 1;
         else errors[q.id].mastered++;
@@ -1729,9 +2008,25 @@ var TheoryModule = {
   },
   
   nextQuestion: function() {
+    var isErrorPractice = !!this._originalQuestions;
     this.quizState.currentIndex++;
     this.quizState.selectedOptions = [];
     this.quizState.answered = false;
+    
+    // Check if error practice is complete
+    if (isErrorPractice) {
+      var q = this.getCurrentQuestion();
+      if (!q) {
+        // All error questions done - show summary and restore
+        this._errorPracticeDone = true;
+        App.questions = this._originalQuestions;
+        this._originalQuestions = null;
+        this.switchTab('errors');
+        App.toast('错题重练完成，已回到错题本');
+        return;
+      }
+    }
+    
     this.renderQuiz();
   },
   
@@ -1752,7 +2047,7 @@ var TheoryModule = {
   // ===== Errors =====
   renderErrors: function() {
     var container = document.getElementById('tab-errors');
-    var errors = Store.getErrors();
+    var errors = Store.getErrors(App.currentLevel);
     var errorIds = Object.keys(errors);
     
     if (errorIds.length === 0) {
@@ -1794,7 +2089,7 @@ var TheoryModule = {
   },
   
   startErrorPractice: function() {
-    var errors = Store.getErrors();
+    var errors = Store.getErrors(App.currentLevel);
     var errorIds = Object.keys(errors);
     if (errorIds.length === 0) return;
     
@@ -1822,7 +2117,7 @@ var TheoryModule = {
   },
   
   doClearErrors: function() {
-    Store.clearAllErrors();
+    Store.clearAllErrors(App.currentLevel);
     App.closeModal();
     this.renderErrors();
     App.toast('错题本已清空');
@@ -1843,7 +2138,19 @@ var TheoryModule = {
     var exams = Store.getExams();
     var html = '<div class="card"><div class="card-label">模拟考试 · ' + App.currentLevel + '类</div>';
     html += '<p style="font-size:.92rem;margin-bottom:.5rem">按官方标准生成随机试卷，限时作答。</p>';
-    html += '<p style="font-size:.82rem;color:var(--muted)">题量：30 题（单选+多选混合）｜ 限时：60 分钟｜ 合格线：25 题</p>';
+    html += '<p style="font-size:.82rem;color:var(--muted)">题量：30 题（单选+多选混合）｜ 合格线：25 题</p>';
+    html += '<div style="display:flex;align-items:center;gap:.5rem;margin-top:.8rem;flex-wrap:wrap">';
+    html += '<label style="font-size:.82rem;color:var(--muted)">倒计时：</label>';
+    html += '<select class="filter-select" id="exam-timer-select" style="width:auto;padding:.3rem .5rem">';
+    html += '<option value="0">无限制</option>';
+    html += '<option value="20">20 分钟</option>';
+    html += '<option value="30">30 分钟</option>';
+    html += '<option value="45">45 分钟</option>';
+    html += '<option value="60" selected>60 分钟</option>';
+    html += '<option value="90">90 分钟</option>';
+    html += '</select>';
+    html += '<span style="font-size:.72rem;color:var(--muted)">默认无倒计时</span>';
+    html += '</div>';
     html += '<button class="btn btn-primary" style="margin-top:1rem" onclick="TheoryModule.startExam()">开始考试</button>';
     html += '</div>';
     
@@ -1883,7 +2190,10 @@ var TheoryModule = {
     this.examState.answers = {};
     this.examState.currentIndex = 0;
     this.examState.startTime = Date.now();
-    this.examState.timeLimit = 60 * 60; // 60 minutes in seconds
+    // Read user-selected time limit (0 = no limit)
+    var timerSelect = document.getElementById('exam-timer-select');
+    var timerMinutes = timerSelect ? parseInt(timerSelect.value) : 0;
+    this.examState.timeLimit = timerMinutes > 0 ? timerMinutes * 60 : 0; // 0 means no limit
     this.examState.paused = false;
     this.examState.pausedTime = 0;
     this.examState.inProgress = true;
@@ -1917,25 +2227,34 @@ var TheoryModule = {
   
   renderExamTimer: function() {
     var elapsed = Math.floor((Date.now() - this.examState.startTime) / 1000) - this.examState.pausedTime;
-    var remaining = this.examState.timeLimit - elapsed;
-    
-    if (remaining <= 0) {
-      this.submitExam(true);
-      return;
-    }
-    
     var timerEl = document.getElementById('exam-timer');
     if (!timerEl) return;
     
-    var min = Math.floor(remaining / 60);
-    var sec = remaining % 60;
-    timerEl.textContent = String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
-    
-    if (remaining < 60) {
-      timerEl.classList.add('danger');
-      timerEl.classList.remove('warning');
-    } else if (remaining < 300) {
-      timerEl.classList.add('warning');
+    if (this.examState.timeLimit > 0) {
+      // Countdown mode
+      var remaining = this.examState.timeLimit - elapsed;
+      if (remaining <= 0) {
+        this.submitExam(true);
+        return;
+      }
+      var min = Math.floor(remaining / 60);
+      var sec = remaining % 60;
+      timerEl.textContent = String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+      if (remaining < 60) {
+        timerEl.classList.add('danger');
+        timerEl.classList.remove('warning');
+      } else if (remaining < 300) {
+        timerEl.classList.add('warning');
+      } else {
+        timerEl.classList.remove('danger', 'warning');
+      }
+    } else {
+      // No limit mode - show elapsed time only
+      var min = Math.floor(elapsed / 60);
+      var sec = elapsed % 60;
+      timerEl.textContent = String(min).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+      timerEl.classList.remove('danger', 'warning');
+      timerEl.style.opacity = '0.5';
     }
     
     // Update progress
@@ -2432,7 +2751,9 @@ var TheoryModule = {
   }
 };
 
-/* ===== Leaderboard Module ===== */
+
+</script>
+<script>
 var LeaderboardModule = {
   currentTab: 'week',
   
@@ -2458,13 +2779,21 @@ var LeaderboardModule = {
       return;
     }
     
+    // Morse arena tab
+    if (this.currentTab === 'morse') {
+      this.renderMorseLeaderboard(container);
+      return;
+    }
+    
     var lb = Store.getLeaderboard();
     var nickname = Store.getNickname();
     
-    // Filter by period
+    // Filter by period and type
     var now = Date.now();
     var period = this.currentTab === 'week' ? 7 * 24 * 60 * 60 * 1000 : 30 * 24 * 60 * 60 * 1000;
-    var filtered = lb.filter(function(item) { return now - item.date < period; });
+    var filtered = lb.filter(function(item) {
+      return now - item.date < period && (item.type === 'theory' || !item.type);
+    });
     
     if (filtered.length === 0) {
       container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">' + Icons.get('trophy', 'icon-xxl icon-amber') + '</div><div class="empty-state-text">榜单暂无数据，去模拟考试通过后即可上榜</div><button class="btn btn-primary" onclick="App.navigate(\'theory\')">去考试</button></div>';
@@ -2485,6 +2814,42 @@ var LeaderboardModule = {
       html += '<div class="leaderboard-name">' + item.name + (isSelf ? ' (我)' : '') + '</div>';
       html += '<div style="text-align:right"><div class="leaderboard-score">' + item.accuracy + '%</div>';
       html += '<div style="font-size:.72rem;color:var(--muted)">' + item.score + '/30 正确</div></div>';
+      html += '</li>';
+    });
+    html += '</ul>';
+    
+    html += '<div style="text-align:center;margin-top:1rem;font-size:.78rem;color:var(--muted)">排行榜数据存储在本地，仅你可见</div>';
+    
+    container.innerHTML = html;
+  },
+  
+  renderMorseLeaderboard: function(container) {
+    var lb = Store.getLeaderboard();
+    var nickname = Store.getNickname();
+    
+    // Filter morse arena records
+    var filtered = lb.filter(function(item) {
+      return item.type === 'morse';
+    });
+    
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">' + Icons.get('activity', 'icon-xxl icon-accent') + '</div><div class="empty-state-text">榜单暂无数据，去摩斯竞技场挑战吧</div><button class="btn btn-primary" onclick="App.navigate(\'morse/arena\')">去挑战</button></div>';
+      return;
+    }
+    
+    // Sort by score desc
+    filtered.sort(function(a, b) {
+      return b.score - a.score;
+    });
+    
+    var html = '<ul class="leaderboard-list">';
+    filtered.forEach(function(item, i) {
+      var isSelf = item.name === nickname;
+      html += '<li class="leaderboard-item' + (isSelf ? ' self' : '') + '">';
+      html += '<div class="leaderboard-rank">' + (i + 1) + '</div>';
+      html += '<div class="leaderboard-name">' + item.name + (isSelf ? ' (我)' : '') + '</div>';
+      html += '<div style="text-align:right"><div class="leaderboard-score" style="color:var(--accent)">' + item.score + '</div>';
+      html += '<div style="font-size:.72rem;color:var(--muted)">' + item.accuracy + '% 正确率</div></div>';
       html += '</li>';
     });
     html += '</ul>';
@@ -2546,7 +2911,1153 @@ var LeaderboardModule = {
 // Fix morse table reference
 App.morseTable = TheoryModule.morseTable;
 
-/* ===== Radio Module ===== */
+
+</script>
+<script>
+var MorseModule = {
+  currentTab: 'table',
+  learnState: {
+    level: 1,
+    currentTarget: '',
+    targetIndex: 0,
+    correct: 0,
+    wrong: 0,
+    total: 0,
+    wpm: 15,
+    playing: false,
+    inputMode: 'keyboard',
+    startTime: 0,
+    morseBuffer: ''
+  },
+  arenaState: {
+    running: false,
+    timeLeft: 60,
+    score: 0,
+    correct: 0,
+    total: 0,
+    wpm: 15,
+    charset: 'mixed',
+    currentChar: '',
+    timer: null
+  },
+  simState: {
+    decoded: '',
+    rawBuffer: '',
+    morseBuffer: '',
+    pressed: false,
+    pressStart: 0,
+    log: [],
+    gapTimer: null,
+    ditThresholdMs: 120,
+    charGapMs: 400,
+    wordGapMs: 1000
+  },
+  
+  // ===== Audio Manager (singleton) =====
+  audio: {
+    ctx: null,
+    masterGain: null,
+    volume: 0.6,
+    frequency: 600,
+    muted: false,
+    activeOsc: null,
+    activeGain: null,
+    
+    init: function() {
+      if (this.ctx) return;
+      try {
+        this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : this.volume;
+        this.masterGain.connect(this.ctx.destination);
+      } catch(e) { console.warn('AudioContext init failed', e); }
+    },
+    
+    setVolume: function(v) {
+      this.volume = v;
+      if (this.masterGain && !this.muted) this.masterGain.gain.value = v;
+    },
+    
+    beep: function(durationMs, freq) {
+      this.init();
+      if (!this.ctx) return;
+      var f = freq || this.frequency;
+      var now = this.ctx.currentTime;
+      var osc = this.ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now);
+      var gain = this.ctx.createGain();
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.3, now + 0.005);
+      gain.gain.setValueAtTime(0.3, now + durationMs / 1000 - 0.005);
+      gain.gain.linearRampToValueAtTime(0, now + durationMs / 1000);
+      osc.connect(gain);
+      gain.connect(this.masterGain);
+      osc.start(now);
+      osc.stop(now + durationMs / 1000);
+    },
+    
+    playCode: function(code, wpm) {
+      this.init();
+      if (!this.ctx) return;
+      var now = this.ctx.currentTime + 0.05;
+      var unit = 1.2 / (wpm || 15);
+      var freq = this.frequency;
+      var time = now;
+      
+      for (var i = 0; i < code.length; i++) {
+        var sym = code[i];
+        var dur = sym === '.' ? unit : unit * 3;
+        
+        var osc = this.ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        var gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0, time);
+        gain.gain.linearRampToValueAtTime(0.3, time + 0.005);
+        gain.gain.setValueAtTime(0.3, time + dur - 0.005);
+        gain.gain.linearRampToValueAtTime(0, time + dur);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(time);
+        osc.stop(time + dur);
+        time += dur + unit;
+      }
+    },
+    
+    playSuccess: function() {
+      this.beep(120, 880);
+      var self = this;
+      setTimeout(function() { self.beep(120, 1100); }, 130);
+      setTimeout(function() { self.beep(180, 1320); }, 260);
+    },
+    
+    playError: function() {
+      this.beep(200, 200);
+      var self = this;
+      setTimeout(function() { self.beep(150, 150); }, 210);
+    },
+    
+    startTone: function() {
+      this.init();
+      if (!this.ctx || this.activeOsc) return;
+      var now = this.ctx.currentTime;
+      this.activeOsc = this.ctx.createOscillator();
+      this.activeOsc.type = 'sine';
+      this.activeOsc.frequency.setValueAtTime(this.frequency, now);
+      this.activeGain = this.ctx.createGain();
+      this.activeGain.gain.setValueAtTime(0, now);
+      this.activeGain.gain.linearRampToValueAtTime(0.3, now + 0.01);
+      this.activeOsc.connect(this.activeGain);
+      this.activeGain.connect(this.masterGain);
+      this.activeOsc.start(now);
+    },
+    
+    stopTone: function() {
+      if (!this.activeOsc) return;
+      var now = this.ctx.currentTime;
+      this.activeGain.gain.linearRampToValueAtTime(0, now + 0.01);
+      this.activeOsc.stop(now + 0.02);
+      this.activeOsc = null;
+      this.activeGain = null;
+    }
+  },
+  
+  // ===== Morse Input Handler =====
+  input: {
+    onChar: null,
+    onWordGap: null,
+    
+    onKeyDown: function(e) {
+      if (e.key !== ' ' && e.code !== 'Space') return;
+      if (MorseModule.simState.pressed) return;
+      e.preventDefault();
+      MorseModule.input.startPress();
+    },
+    
+    onKeyUp: function(e) {
+      if (e.key !== ' ' && e.code !== 'Space') return;
+      if (!MorseModule.simState.pressed) return;
+      e.preventDefault();
+      MorseModule.input.endPress();
+    },
+    
+    startPress: function() {
+      var s = MorseModule.simState;
+      if (s.pressed) return;
+      s.pressed = true;
+      s.pressStart = Date.now();
+      if (s.gapTimer) { clearTimeout(s.gapTimer); s.gapTimer = null; }
+      MorseModule.audio.startTone();
+      var keyEl = document.getElementById('sim-morse-key');
+      if (keyEl) keyEl.classList.add('pressed');
+    },
+    
+    endPress: function() {
+      var s = MorseModule.simState;
+      if (!s.pressed) return;
+      var duration = Date.now() - s.pressStart;
+      s.pressed = false;
+      MorseModule.audio.stopTone();
+      var keyEl = document.getElementById('sim-morse-key');
+      if (keyEl) keyEl.classList.remove('pressed');
+      
+      var symbol = duration <= s.ditThresholdMs ? '.' : '-';
+      s.morseBuffer += symbol;
+      s.rawBuffer += symbol;
+      MorseModule.input.updateDisplay();
+      MorseModule.input.addLog(symbol === '.' ? 'DOT' : 'DASH', symbol);
+      MorseModule.input.startGapTimer();
+    },
+    
+    startGapTimer: function() {
+      var s = MorseModule.simState;
+      if (s.gapTimer) clearTimeout(s.gapTimer);
+      s.gapTimer = setTimeout(function() {
+        MorseModule.input.flushChar();
+      }, s.charGapMs);
+    },
+    
+    flushChar: function() {
+      var s = MorseModule.simState;
+      if (!s.morseBuffer) return;
+      var ch = MorseModule.input.decodeMorse(s.morseBuffer);
+      if (ch) {
+        s.decoded += ch;
+        MorseModule.input.addLog('CHAR', s.morseBuffer + ' -> ' + ch);
+        if (MorseModule.input.onChar) MorseModule.input.onChar(ch);
+      } else {
+        MorseModule.input.addLog('CHAR', s.morseBuffer + ' -> ?');
+      }
+      s.morseBuffer = '';
+      MorseModule.input.updateDisplay();
+      
+      // Start word gap timer
+      if (s.gapTimer) clearTimeout(s.gapTimer);
+      s.gapTimer = setTimeout(function() {
+        s.decoded += ' ';
+        s.rawBuffer += ' / ';
+        MorseModule.input.addLog('WORD', 'SPACE');
+        MorseModule.input.updateDisplay();
+        if (MorseModule.input.onWordGap) MorseModule.input.onWordGap();
+      }, s.wordGapMs);
+    },
+    
+    decodeMorse: function(morse) {
+      var table = MorseModule.reverseTable;
+      return table[morse] || '';
+    },
+    
+    updateDisplay: function() {
+      var s = MorseModule.simState;
+      var decodedEl = document.getElementById('sim-decoded');
+      var rawEl = document.getElementById('sim-raw');
+      var countEl = document.getElementById('sim-count');
+      if (decodedEl) decodedEl.textContent = s.decoded + (s.morseBuffer ? '_' : '');
+      if (rawEl) rawEl.textContent = s.rawBuffer + s.morseBuffer;
+      if (countEl) {
+        var chars = s.decoded.replace(/\s/g, '').length;
+        var words = s.decoded.trim().split(/\s+/).filter(function(w){return w.length>0;}).length;
+        countEl.textContent = chars + ' chars / ' + words + ' words';
+      }
+    },
+    
+    addLog: function(type, detail) {
+      var s = MorseModule.simState;
+      var ts = new Date();
+      var tsStr = String(ts.getMinutes()).padStart(2,'0') + ':' + String(ts.getSeconds()).padStart(2,'0') + '.' + String(ts.getMilliseconds()).padStart(3,'0').slice(0,2);
+      s.log.unshift({ ts: tsStr, type: type, detail: detail });
+      if (s.log.length > 30) s.log.pop();
+      
+      var logEl = document.getElementById('sim-log');
+      if (logEl) {
+        var html = '';
+        for (var i = 0; i < s.log.length; i++) {
+          var entry = s.log[i];
+          html += '<div class="sim-log-entry' + (i === 0 ? ' current' : '') + '">';
+          html += '<span class="ts">' + entry.ts + '</span>';
+          html += '<span class="type ' + entry.type + '">' + entry.type + '</span>';
+          html += entry.detail;
+          html += '</div>';
+        }
+        logEl.innerHTML = html;
+      }
+    },
+    
+    clear: function() {
+      var s = MorseModule.simState;
+      s.decoded = '';
+      s.rawBuffer = '';
+      s.morseBuffer = '';
+      s.log = [];
+      if (s.gapTimer) { clearTimeout(s.gapTimer); s.gapTimer = null; }
+      MorseModule.input.updateDisplay();
+      var logEl = document.getElementById('sim-log');
+      if (logEl) logEl.innerHTML = '<div class="sim-log-entry" style="color:var(--muted)">日志已清空</div>';
+    },
+    
+    copy: function() {
+      var s = MorseModule.simState;
+      if (!s.decoded) return;
+      try {
+        navigator.clipboard.writeText(s.decoded);
+        App.toast('已复制: ' + s.decoded);
+      } catch(e) {
+        App.toast('复制失败');
+      }
+    }
+  },
+  
+  // ===== Data =====
+  punctuations: {
+    '.': { code: '.-.-.-', name: '句号' },
+    ',': { code: '--..--', name: '逗号' },
+    '?': { code: '..--..', name: '问号' },
+    '/': { code: '-..-.', name: '斜杠' },
+    '-': { code: '-....-', name: '连字符' },
+    '(': { code: '-.--.', name: '左括号' },
+    ')': { code: '-.--.-', name: '右括号' },
+    ':': { code: '---...', name: '冒号' }
+  },
+  
+  reverseTable: null, // Will be built on init
+  
+  mnemonicCards: [
+    { char: 'A', code: '.-', hint: 'Alpha 起飞', imagery: '一点一划，像飞机滑行后起飞' },
+    { char: 'B', code: '-...', hint: 'Bravo 勇敢', imagery: '一划三点，像弓箭手拉弦放箭' },
+    { char: 'C', code: '-.-.', hint: 'Charlie 查理', imagery: '划点划点，交替节奏' },
+    { char: 'D', code: '-..', hint: 'Delta 三角', imagery: '一划两点，三角形的两边' },
+    { char: 'E', code: '.', hint: 'Echo 回声', imagery: '一个点，最简单最常用' },
+    { char: 'F', code: '..-.', hint: 'Foxtrot 狐步', imagery: '两点一划一点' },
+    { char: 'G', code: '--.', hint: 'Golf 高尔夫', imagery: '两划一点' },
+    { char: 'H', code: '....', hint: 'Hotel 酒店', imagery: '四点全点家族' },
+    { char: 'I', code: '..', hint: 'India 印度', imagery: '两个点' },
+    { char: 'J', code: '.---', hint: 'Juliet 朱丽叶', imagery: '一点三划，像J的弯钩' },
+    { char: 'K', code: '-.-', hint: 'Kilo 千克', imagery: '划点划，像K的形状' },
+    { char: 'L', code: '.-..', hint: 'Lima 利马', imagery: '点划点点' },
+    { char: 'M', code: '--', hint: 'Mike 麦克', imagery: '两划，M的两座山峰' },
+    { char: 'N', code: '-.', hint: 'November 十一月', imagery: '一划一点，A的反向' },
+    { char: 'O', code: '---', hint: 'Oscar 奥斯卡', imagery: '三划，全划家族' },
+    { char: 'P', code: '.--.', hint: 'Papa 爸爸', imagery: '点划划点，P的对称结构' },
+    { char: 'Q', code: '--.-', hint: 'Quebec 魁北克', imagery: '划划点划' },
+    { char: 'R', code: '.-.', hint: 'Romeo 罗密欧', imagery: '点划点，比K短一个划' },
+    { char: 'S', code: '...', hint: 'Sierra 山脉', imagery: '三个点，SOS的第一个S' },
+    { char: 'T', code: '-', hint: 'Tango 探戈', imagery: '一划，最短的划' },
+    { char: 'U', code: '..-', hint: 'Uniform 制服', imagery: '两点一划' },
+    { char: 'V', code: '...-', hint: 'Victor 胜利', imagery: '三点一划，V代表胜利' },
+    { char: 'W', code: '.--', hint: 'Whiskey 威士忌', imagery: '点划划' },
+    { char: 'X', code: '-..-', hint: 'X-ray X光', imagery: '划点点划，X的对称' },
+    { char: 'Y', code: '-.--', hint: 'Yankee 北方佬', imagery: '划点划划' },
+    { char: 'Z', code: '--..', hint: 'Zulu 祖鲁', imagery: '划划两点' }
+  ],
+  
+  letterFamilies: [
+    { title: '全点家族', items: [{char:'E',code:'.'},{char:'I',code:'..'},{char:'S',code:'...'},{char:'H',code:'....'},{char:'5',code:'.....'}] },
+    { title: '全划家族', items: [{char:'T',code:'-'},{char:'M',code:'--'},{char:'O',code:'---'},{char:'0',code:'-----'}] },
+    { title: '镜像对', items: [{char:'A',code:'.-'},{char:'N',code:'-.'},{char:'D',code:'-..'},{char:'U',code:'..-'},{char:'G',code:'--.'},{char:'W',code:'.--'},{char:'K',code:'-.-'},{char:'R',code:'.-.'}] },
+    { title: '重复对称', items: [{char:'X',code:'-..-'},{char:'P',code:'.--.'},{char:'F',code:'..-.'},{char:'L',code:'.-..'}] }
+  ],
+  
+  levels: [
+    { id: 1, name: '单字符', type: 'chars', wpm: 10, desc: '随机字母和数字', chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789' },
+    { id: 2, name: '短单词', type: 'words', wpm: 15, desc: '3~6字母常用单词' },
+    { id: 3, name: '句子', type: 'sentences', wpm: 18, desc: '含空格的通联短语' }
+  ],
+  
+  wordBank: {
+    level2: ['CAT','DOG','SUN','MOON','STAR','CODE','TYPE','GAME','TIME','DATE','WAVE','RADIO','SIGN','KEY','POWER','FREQ','MODE','BAND','TEST','HELLO','WORLD','MORSE','SIGNAL','CQ','DX'],
+    level3: ['SOS SOS SOS','HELLO WORLD','MORSE CODE','CQ CQ CQ DE','RADIO TEST','KEY UP KEY DOWN','TEST TEST TEST','QTH QTH QTH','73 TO ALL','GOOD LUCK']
+  },
+  
+  buildReverseTable: function() {
+    if (this.reverseTable) return;
+    this.reverseTable = {};
+    var table = App.morseTable;
+    for (var key in table) {
+      if (table.hasOwnProperty(key)) {
+        this.reverseTable[table[key]] = key;
+      }
+    }
+    // Add punctuations
+    for (var p in this.punctuations) {
+      if (this.punctuations.hasOwnProperty(p)) {
+        this.reverseTable[this.punctuations[p].code] = p;
+      }
+    }
+  },
+  
+  isLevelUnlocked: function(levelId) {
+    if (levelId === 1) return true;
+    var progress = App.store.getMorseProgress();
+    var prevKey = 'level' + (levelId - 1);
+    var prev = progress[prevKey] || { correct: 0, total: 0 };
+    if (prev.total < 5) return false;
+    return (prev.correct / prev.total) >= 0.7;
+  },
+  
+  load: function(subRoute) {
+    this.buildReverseTable();
+    if (subRoute === 'learn') {
+      this.renderLearn();
+    } else if (subRoute === 'arena') {
+      this.renderArena();
+    } else {
+      this.renderHome();
+    }
+  },
+  
+  renderHome: function() {
+    var progress = App.store.getMorseProgress();
+    var best = App.store.getMorseBestScore();
+    
+    document.getElementById('morse-total-correct').textContent = progress.totalCorrect || 0;
+    document.getElementById('morse-best-wpm').textContent = best.wpm || 0;
+    document.getElementById('morse-best-score').textContent = best.score || 0;
+  },
+  
+  renderLearn: function() {
+    this.switchTab(this.currentTab);
+    this.setupLearnTabs();
+  },
+  
+  setupLearnTabs: function() {
+    var tabs = document.querySelectorAll('#morse-learn-tabs .tab');
+    var self = this;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].onclick = function() {
+        var tabName = this.getAttribute('data-tab');
+        self.switchTab(tabName);
+      };
+    }
+  },
+  
+  switchTab: function(tabName) {
+    this.currentTab = tabName;
+    
+    var tabs = document.querySelectorAll('#morse-learn-tabs .tab');
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].classList.toggle('active', tabs[i].getAttribute('data-tab') === tabName);
+    }
+    
+    var contents = document.querySelectorAll('#morse-tab-table, #morse-tab-tips, #morse-tab-practice, #morse-tab-simulator');
+    for (var i = 0; i < contents.length; i++) {
+      contents[i].classList.toggle('active', contents[i].id === 'morse-tab-' + tabName);
+    }
+    
+    if (tabName === 'table') this.renderTable();
+    else if (tabName === 'tips') this.renderTips();
+    else if (tabName === 'practice') this.renderPractice();
+    else if (tabName === 'simulator') this.renderSimulator();
+  },
+  
+  renderTable: function() {
+    var container = document.getElementById('morse-tab-table');
+    var self = this;
+    
+    var html = '<div class="card">';
+    html += '<div class="morse-chart-toolbar">';
+    html += '<input class="morse-chart-search" id="morse-chart-search" placeholder="搜索字符或点划码(如 .- 或 A)..." oninput="MorseModule.filterChart()">';
+    html += '<select class="filter-select" id="morse-chart-wpm" onchange="MorseModule.chartWpm=this.value">';
+    html += '<option value="10">10 WPM</option>';
+    html += '<option value="15" selected>15 WPM</option>';
+    html += '<option value="20">20 WPM</option>';
+    html += '<option value="25">25 WPM</option>';
+    html += '</select>';
+    html += '<button class="btn btn-secondary" style="font-size:.78rem" onclick="MorseModule.playSOS()">PLAY SOS</button>';
+    html += '</div>';
+    
+    // Letters
+    html += '<div class="card-label">字母</div>';
+    html += '<div id="morse-chart-letters" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:.5rem;margin-bottom:1rem">';
+    var letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+    for (var i = 0; i < letters.length; i++) {
+      var ch = letters[i];
+      var code = App.morseTable[ch];
+      html += '<div class="morse-char-cell" data-char="' + ch + '" data-code="' + code + '" onclick="MorseModule.playChar(\'' + ch + '\')">';
+      html += '<span class="len">' + code.length + '</span>';
+      html += '<div class="char">' + ch + '</div>';
+      html += '<div class="code">' + code + '</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+    
+    // Numbers
+    html += '<div class="card-label">数字</div>';
+    html += '<div id="morse-chart-numbers" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:.5rem;margin-bottom:1rem">';
+    var numbers = '0123456789'.split('');
+    for (var i = 0; i < numbers.length; i++) {
+      var ch = numbers[i];
+      var code = App.morseTable[ch];
+      html += '<div class="morse-char-cell" data-char="' + ch + '" data-code="' + code + '" onclick="MorseModule.playChar(\'' + ch + '\')">';
+      html += '<span class="len">' + code.length + '</span>';
+      html += '<div class="char">' + ch + '</div>';
+      html += '<div class="code num">' + code + '</div>';
+      html += '</div>';
+    }
+    html += '</div>';
+    
+    // Punctuations
+    html += '<div class="card-label">标点符号</div>';
+    html += '<div id="morse-chart-punct" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:.5rem">';
+    for (var p in this.punctuations) {
+      if (this.punctuations.hasOwnProperty(p)) {
+        var info = this.punctuations[p];
+        html += '<div class="morse-char-cell" data-char="' + p + '" data-code="' + info.code + '" onclick="MorseModule.playChar(\'' + p + '\')" title="' + info.name + '">';
+        html += '<div class="char">' + p + '</div>';
+        html += '<div class="code punct">' + info.code + '</div>';
+        html += '</div>';
+      }
+    }
+    html += '</div>';
+    html += '</div>';
+    
+    container.innerHTML = html;
+    this.chartWpm = 15;
+  },
+  
+  chartWpm: 15,
+  
+  playChar: function(ch) {
+    var code = App.morseTable[ch] || (this.punctuations[ch] ? this.punctuations[ch].code : '');
+    if (!code) return;
+    this.audio.playCode(code, parseInt(this.chartWpm));
+    
+    // Highlight the cell
+    var cells = document.querySelectorAll('.morse-char-cell');
+    for (var i = 0; i < cells.length; i++) {
+      cells[i].classList.remove('playing');
+      if (cells[i].getAttribute('data-char') === ch) {
+        cells[i].classList.add('playing');
+        (function(cell) {
+          setTimeout(function() { cell.classList.remove('playing'); }, code.length * 1200 / parseInt(MorseModule.chartWpm) + 300);
+        })(cells[i]);
+      }
+    }
+  },
+  
+  playSOS: function() {
+    this.audio.playCode('...---...', parseInt(this.chartWpm));
+    App.toast('Playing: SOS (··· ─── ···)');
+  },
+  
+  filterChart: function() {
+    var query = document.getElementById('morse-chart-search').value.trim().toUpperCase();
+    var cells = document.querySelectorAll('.morse-char-cell');
+    for (var i = 0; i < cells.length; i++) {
+      var ch = cells[i].getAttribute('data-char');
+      var code = cells[i].getAttribute('data-code');
+      var match = !query || ch.indexOf(query) >= 0 || code.indexOf(query) >= 0;
+      cells[i].style.display = match ? '' : 'none';
+    }
+  },
+  
+  renderTips: function() {
+    var container = document.getElementById('morse-tab-tips');
+    var html = '';
+    
+    // Concept cards
+    html += '<div class="mnemonic-concepts">';
+    html += '<div class="mnemonic-concept-card"><div class="title">图像联想法</div><div style="font-size:.8rem;color:var(--ink);line-height:1.5">将摩斯码符号想象为具体图像，如点=短促、划=长音</div><div class="demo">E(·) = 一个脚步声<br>T(-) = 一声钟鸣</div></div>';
+    html += '<div class="mnemonic-concept-card"><div class="title">口诀记忆法</div><div style="font-size:.8rem;color:var(--ink);line-height:1.5">用NATO音标字母+形象比喻辅助记忆</div><div class="demo">A = Alpha → .- (一点一划)<br>K = Kilo → -.- (划点划)</div></div>';
+    html += '<div class="mnemonic-concept-card"><div class="title">分组对比法</div><div style="font-size:.8rem;color:var(--ink);line-height:1.5">将相似编码的字母分组，对比记忆差异</div><div class="demo">全点: E I S H 5<br>全划: T M O 0</div></div>';
+    html += '</div>';
+    
+    // Letter index
+    html += '<div class="card"><div class="card-label">26字母速记卡片</div>';
+    html += '<div class="mnemonic-index" id="mnemonic-index">';
+    for (var i = 0; i < this.mnemonicCards.length; i++) {
+      var card = this.mnemonicCards[i];
+      html += '<button class="mnemonic-index-btn' + (i === 0 ? ' active' : '') + '" onclick="MorseModule.selectMnemonic(' + i + ')">' + card.char + '</button>';
+    }
+    html += '</div>';
+    
+    // Mnemonic cards grid
+    html += '<div class="mnemonic-cards" id="mnemonic-cards">';
+    for (var i = 0; i < this.mnemonicCards.length; i++) {
+      var card = this.mnemonicCards[i];
+      html += '<div class="mnemonic-card' + (i === 0 ? ' active' : '') + '" data-idx="' + i + '" onclick="MorseModule.selectMnemonic(' + i + ')">';
+      html += '<div class="char-row"><span class="big-char">' + card.char + '</span><span class="char-code">' + card.code + '</span></div>';
+      html += '<div class="hint">' + card.hint + '</div>';
+      html += '<div class="imagery">' + card.imagery + '</div>';
+      html += '<button class="btn btn-secondary" style="width:100%;font-size:.72rem;margin-top:.5rem;padding:.3rem" onclick="event.stopPropagation();MorseModule.playChar(\'' + card.char + '\')">PLAY</button>';
+      html += '</div>';
+    }
+    html += '</div></div>';
+    
+    // Letter families
+    html += '<div class="card" style="margin-top:1rem"><div class="card-label">字母家族分组</div>';
+    html += '<p style="font-size:.8rem;color:var(--muted);margin-bottom:1rem">按编码规律分组，批量记忆更高效</p>';
+    html += '<div class="mnemonic-family">';
+    for (var i = 0; i < this.letterFamilies.length; i++) {
+      var fam = this.letterFamilies[i];
+      html += '<div class="mnemonic-family-card">';
+      html += '<div class="fam-title">' + fam.title + '</div>';
+      html += '<div class="fam-chars">';
+      for (var j = 0; j < fam.items.length; j++) {
+        var item = fam.items[j];
+        html += '<div class="fam-char" onclick="MorseModule.playChar(\'' + item.char + '\')" style="cursor:pointer">' + item.char + '<span>' + item.code + '</span></div>';
+      }
+      html += '</div></div>';
+    }
+    html += '</div></div>';
+    
+    container.innerHTML = html;
+  },
+  
+  selectMnemonic: function(idx) {
+    var indexBtns = document.querySelectorAll('#mnemonic-index .mnemonic-index-btn');
+    var cards = document.querySelectorAll('#mnemonic-cards .mnemonic-card');
+    for (var i = 0; i < indexBtns.length; i++) {
+      indexBtns[i].classList.toggle('active', i === idx);
+    }
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].classList.toggle('active', i === idx);
+    }
+    // Scroll to card
+    if (cards[idx]) {
+      cards[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  },
+  
+  renderPractice: function() {
+    var container = document.getElementById('morse-tab-practice');
+    var progress = App.store.getMorseProgress();
+    
+    var html = '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem">';
+    
+    for (var i = 0; i < this.levels.length; i++) {
+      var level = this.levels[i];
+      var key = 'level' + level.id;
+      var lvlProgress = progress[key] || { correct: 0, total: 0 };
+      var accuracy = lvlProgress.total > 0 ? Math.round(lvlProgress.correct / lvlProgress.total * 100) : 0;
+      var unlocked = this.isLevelUnlocked(level.id);
+      
+      html += '<div class="card" style="cursor:' + (unlocked ? 'pointer' : 'not-allowed') + ';opacity:' + (unlocked ? '1' : '.5') + '" onclick="MorseModule.startPractice(' + level.id + ')">';
+      html += '<div class="card-label">LV' + level.id + ' · ' + level.name;
+      if (!unlocked) html += ' <span style="font-size:.65rem;color:var(--amber)">未解锁</span>';
+      html += '</div>';
+      html += '<p style="font-size:.8rem;color:var(--muted);margin-bottom:.5rem">' + level.desc + '</p>';
+      html += '<div style="font-size:.85rem;font-family:var(--font-mono)">';
+      html += '<span style="color:var(--accent)">' + lvlProgress.correct + '</span> / <span style="color:var(--muted)">' + lvlProgress.total + '</span>';
+      html += ' · <span style="color:' + (accuracy >= 80 ? 'var(--green)' : accuracy >= 60 ? 'var(--amber)' : 'var(--red)') + '">' + accuracy + '%</span>';
+      html += ' · ' + level.wpm + ' WPM';
+      html += '</div></div>';
+    }
+    html += '</div>';
+    
+    // Practice terminal area
+    html += '<div id="practice-area" style="display:none">';
+    html += '<div class="practice-terminal">';
+    html += '<div class="practice-terminal-header"><span class="level" id="practice-level-label">LV1</span><span id="practice-wpm-label">10 WPM</span></div>';
+    html += '<div class="practice-target" id="practice-target">点击"开始练习"</div>';
+    html += '<div class="practice-buffer" id="practice-buffer"><span class="cursor"></span></div>';
+    html += '</div>';
+    html += '<div class="practice-stats-row">';
+    html += '<div class="practice-stat-box"><div class="val" id="practice-correct">0</div><div class="lbl">CORRECT</div></div>';
+    html += '<div class="practice-stat-box"><div class="val" id="practice-wrong">0</div><div class="lbl">WRONG</div></div>';
+    html += '<div class="practice-stat-box"><div class="val" id="practice-accuracy">-</div><div class="lbl">ACCURACY</div></div>';
+    html += '<div class="practice-stat-box"><div class="val" id="practice-wpm-stat">0</div><div class="lbl">WPM</div></div>';
+    html += '</div>';
+    html += '<div style="text-align:center;margin-top:1rem">';
+    html += '<input class="morse-input" id="practice-input" placeholder="输入听到的内容..." disabled oninput="MorseModule.checkPracticeInput(event)" style="width:250px;text-align:center;font-size:1.1rem">';
+    html += '</div>';
+    html += '<div style="text-align:center;margin-top:1rem">';
+    html += '<button class="btn btn-primary" id="practice-start-btn" onclick="MorseModule.startPracticeRound()">开始练习</button>';
+    html += '<button class="btn btn-secondary" style="margin-left:.5rem;font-size:.78rem" onclick="MorseModule.replayPractice()">重听</button>';
+    html += '</div>';
+    html += '<div id="practice-hint" style="text-align:center;font-size:.8rem;color:var(--muted);margin-top:.8rem"></div>';
+    html += '</div>';
+    
+    container.innerHTML = html;
+  },
+  
+  startPractice: function(levelId) {
+    if (!this.isLevelUnlocked(levelId)) {
+      App.toast('请先完成上一级别（准确率≥70%，至少5次）');
+      return;
+    }
+    var level = this.levels[levelId - 1];
+    this.learnState.level = levelId;
+    this.learnState.wpm = level.wpm;
+    this.learnState.correct = 0;
+    this.learnState.wrong = 0;
+    this.learnState.total = 0;
+    this.learnState.currentTarget = '';
+    this.learnState.targetIndex = 0;
+    this.learnState.startTime = 0;
+    
+    document.getElementById('practice-area').style.display = 'block';
+    document.getElementById('practice-level-label').textContent = 'LV' + levelId + ' · ' + level.name;
+    document.getElementById('practice-wpm-label').textContent = level.wpm + ' WPM';
+    document.getElementById('practice-correct').textContent = '0';
+    document.getElementById('practice-wrong').textContent = '0';
+    document.getElementById('practice-accuracy').textContent = '-';
+    document.getElementById('practice-wpm-stat').textContent = '0';
+    document.getElementById('practice-target').innerHTML = '<span style="color:var(--muted)">点击"开始练习"</span>';
+    document.getElementById('practice-buffer').innerHTML = '<span class="cursor"></span>';
+    document.getElementById('practice-input').value = '';
+    document.getElementById('practice-input').disabled = true;
+    document.getElementById('practice-start-btn').textContent = '开始练习';
+    document.getElementById('practice-hint').textContent = '准备练习 · ' + level.desc;
+    
+    window.scrollTo(0, document.getElementById('practice-area').offsetTop - 100);
+  },
+  
+  startPracticeRound: function() {
+    var level = this.levels[this.learnState.level - 1];
+    var target = this.generateTarget(level);
+    
+    this.learnState.currentTarget = target;
+    this.learnState.targetIndex = 0;
+    this.learnState.playing = true;
+    if (!this.learnState.startTime) this.learnState.startTime = Date.now();
+    
+    document.getElementById('practice-start-btn').textContent = '练习中...';
+    document.getElementById('practice-input').value = '';
+    document.getElementById('practice-input').disabled = true;
+    document.getElementById('practice-hint').textContent = '正在播放...';
+    
+    this.updateTerminalDisplay();
+    this.playTarget(target, level.wpm);
+    
+    var self = this;
+    var playDuration = this.estimatePlayDuration(target, level.wpm);
+    setTimeout(function() {
+      document.getElementById('practice-input').disabled = false;
+      document.getElementById('practice-input').focus();
+      document.getElementById('practice-hint').textContent = '请输入听到的内容';
+      self.learnState.playing = false;
+    }, playDuration);
+  },
+  
+  generateTarget: function(level) {
+    if (level.type === 'chars') {
+      var chars = level.chars.split('');
+      return chars[Math.floor(Math.random() * chars.length)];
+    } else if (level.type === 'words') {
+      var words = this.wordBank.level2;
+      return words[Math.floor(Math.random() * words.length)];
+    } else {
+      var sentences = this.wordBank.level3;
+      return sentences[Math.floor(Math.random() * sentences.length)];
+    }
+  },
+  
+  playTarget: function(target, wpm) {
+    var self = this;
+    var totalDelay = 0;
+    
+    for (var i = 0; i < target.length; i++) {
+      var ch = target[i];
+      if (ch === ' ') {
+        totalDelay += (1.2 / wpm) * 7;
+        continue;
+      }
+      var code = App.morseTable[ch];
+      if (!code) continue;
+      
+      (function(morseCode, delay, wpmVal) {
+        setTimeout(function() {
+          self.audio.playCode(morseCode, wpmVal);
+        }, delay);
+      })(code, totalDelay * 1000, wpm);
+      
+      var unit = 1.2 / wpm;
+      var charDuration = 0;
+      for (var j = 0; j < code.length; j++) {
+        charDuration += code[j] === '.' ? unit : unit * 3;
+        charDuration += unit;
+      }
+      totalDelay += charDuration + unit * 3;
+    }
+  },
+  
+  estimatePlayDuration: function(target, wpm) {
+    var unit = 1.2 / wpm;
+    var total = 0;
+    for (var i = 0; i < target.length; i++) {
+      if (target[i] === ' ') {
+        total += unit * 7;
+        continue;
+      }
+      var code = App.morseTable[target[i]];
+      if (!code) continue;
+      for (var j = 0; j < code.length; j++) {
+        total += code[j] === '.' ? unit : unit * 3;
+        total += unit;
+      }
+      total += unit * 3;
+    }
+    return (total + 0.5) * 1000;
+  },
+  
+  updateTerminalDisplay: function() {
+    var target = this.learnState.currentTarget;
+    var inputEl = document.getElementById('practice-input');
+    var typed = inputEl ? inputEl.value.toUpperCase() : '';
+    
+    var html = '';
+    for (var i = 0; i < target.length; i++) {
+      if (i < typed.length) {
+        if (typed[i] === target[i]) {
+          html += '<span class="done">' + target[i] + '</span>';
+        } else {
+          html += '<span style="color:var(--red)">' + target[i] + '</span>';
+        }
+      } else if (i === typed.length) {
+        html += '<span class="current">' + (target[i] === ' ' ? '_' : target[i]) + '</span>';
+      } else {
+        html += '<span class="pending">' + (target[i] === ' ' ? '·' : target[i]) + '</span>';
+      }
+    }
+    document.getElementById('practice-target').innerHTML = html;
+    
+    var currentChar = target[typed.length];
+    if (currentChar && currentChar !== ' ') {
+      var code = App.morseTable[currentChar];
+      if (code) {
+        document.getElementById('practice-buffer').innerHTML = code + ' <span class="cursor"></span>';
+      }
+    } else {
+      document.getElementById('practice-buffer').innerHTML = '<span class="cursor"></span>';
+    }
+  },
+  
+  checkPracticeInput: function(e) {
+    if (this.learnState.playing) return;
+    
+    var input = document.getElementById('practice-input').value.toUpperCase();
+    var target = this.learnState.currentTarget;
+    
+    this.updateTerminalDisplay();
+    
+    if (input.length >= target.length) {
+      this.learnState.total++;
+      var isCorrect = input === target;
+      
+      if (isCorrect) {
+        this.learnState.correct++;
+        document.getElementById('practice-hint').textContent = '✓ 正确！' + target + ' (' + this.getTargetMorse(target) + ')';
+        this.audio.playSuccess();
+      } else {
+        this.learnState.wrong++;
+        document.getElementById('practice-hint').textContent = '✗ 错误！正确答案: ' + target + ' (' + this.getTargetMorse(target) + ')';
+        this.audio.playError();
+      }
+      
+      App.store.recordMorseAnswer(this.learnState.level, isCorrect);
+      
+      var accuracy = Math.round(this.learnState.correct / this.learnState.total * 100);
+      document.getElementById('practice-correct').textContent = this.learnState.correct;
+      document.getElementById('practice-wrong').textContent = this.learnState.wrong;
+      document.getElementById('practice-accuracy').textContent = accuracy + '%';
+      
+      var wpm = isCorrect ? Math.round(this.learnState.wpm * 1.1) : this.learnState.wpm;
+      document.getElementById('practice-wpm-stat').textContent = wpm;
+      
+      document.getElementById('practice-input').disabled = true;
+      document.getElementById('practice-start-btn').textContent = '下一轮';
+      
+      if (this.learnState.total >= 10 && accuracy >= 80) {
+        this.showLevelCleared(accuracy, wpm);
+        return;
+      }
+      
+      var self = this;
+      setTimeout(function() {
+        document.getElementById('practice-input').value = '';
+        self.startPracticeRound();
+      }, 2000);
+    }
+  },
+  
+  getTargetMorse: function(target) {
+    var result = '';
+    for (var i = 0; i < target.length; i++) {
+      if (target[i] === ' ') {
+        result += ' / ';
+      } else {
+        var code = App.morseTable[target[i]];
+        if (code) result += code + ' ';
+      }
+    }
+    return result.trim();
+  },
+  
+  showLevelCleared: function(accuracy, wpm) {
+    var level = this.levels[this.learnState.level - 1];
+    var nextLevel = this.learnState.level < this.levels.length ? this.learnState.level + 1 : null;
+    
+    var html = '<div style="text-align:center;padding:1rem">';
+    html += '<div style="font-size:2rem;color:var(--accent);margin-bottom:.5rem">LEVEL CLEARED!</div>';
+    html += '<div style="font-size:1rem;color:var(--ink);margin-bottom:1rem">LV' + this.learnState.level + ' · ' + level.name + '</div>';
+    html += '<div style="display:flex;justify-content:center;gap:2rem;margin-bottom:1.5rem">';
+    html += '<div><div style="font-size:1.5rem;font-weight:700;color:var(--accent);font-family:var(--font-mono)">' + accuracy + '%</div><div style="font-size:.75rem;color:var(--muted)">ACCURACY</div></div>';
+    html += '<div><div style="font-size:1.5rem;font-weight:700;color:var(--accent2);font-family:var(--font-mono)">' + wpm + '</div><div style="font-size:.75rem;color:var(--muted)">WPM</div></div>';
+    html += '</div>';
+    if (nextLevel) {
+      html += '<button class="btn btn-primary" onclick="MorseModule.startPractice(' + nextLevel + ')">NEXT LEVEL</button>';
+    } else {
+      html += '<div style="color:var(--accent);margin-bottom:.5rem">所有级别已完成！</div>';
+    }
+    html += ' <button class="btn btn-secondary" onclick="MorseModule.renderPractice()">返回选择</button>';
+    html += '</div>';
+    
+    document.getElementById('practice-area').innerHTML = html;
+    this.audio.playSuccess();
+  },
+  
+  replayPractice: function() {
+    if (this.learnState.currentTarget) {
+      this.playTarget(this.learnState.currentTarget, this.learnState.wpm);
+    }
+  },
+  
+  renderSimulator: function() {
+    var container = document.getElementById('morse-tab-simulator');
+    this.buildReverseTable();
+    
+    var html = '<div class="card" style="margin-bottom:1rem">';
+    html += '<div class="card-label">DECODED TEXT</div>';
+    html += '<div class="sim-decoded" id="sim-decoded">_</div>';
+    html += '<div class="sim-raw" id="sim-raw"></div>';
+    html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:.5rem">';
+    html += '<span id="sim-count" style="font-size:.8rem;color:var(--muted);font-family:var(--font-mono)">0 chars / 0 words</span>';
+    html += '<div><button class="btn btn-secondary" style="font-size:.72rem;padding:.3rem .6rem" onclick="MorseModule.input.clear()">CLEAR</button>';
+    html += '<button class="btn btn-secondary" style="font-size:.72rem;padding:.3rem .6rem;margin-left:.3rem" onclick="MorseModule.input.copy()">COPY</button></div>';
+    html += '</div></div>';
+    
+    html += '<div class="sim-layout">';
+    // Left: virtual key
+    html += '<div class="card" style="text-align:center">';
+    html += '<div class="card-label">TELEGRAPH KEY</div>';
+    html += '<div style="padding:1rem 0">';
+    html += '<div class="morse-key" id="sim-morse-key" onmousedown="MorseModule.input.startPress()" onmouseup="MorseModule.input.endPress()" onmouseleave="if(MorseModule.simState.pressed)MorseModule.input.endPress()" ontouchstart="event.preventDefault();MorseModule.input.startPress()" ontouchend="event.preventDefault();MorseModule.input.endPress()">';
+    html += '<div class="key-icon">●</div><div class="key-label">SPACE KEY</div>';
+    html += '</div>';
+    html += '<div class="morse-key-hint">短按 = 点 (·) / 长按 = 划 (─)<br>或使用键盘空格键</div>';
+    html += '</div></div>';
+    
+    // Right: session log
+    html += '<div class="card">';
+    html += '<div class="card-label">SESSION LOG</div>';
+    html += '<div class="sim-log" id="sim-log">';
+    html += '<div class="sim-log-entry" style="color:var(--muted)">等待输入...</div>';
+    html += '</div></div>';
+    html += '</div>'; // end sim-layout
+    
+    container.innerHTML = html;
+    
+    // Setup keyboard listener
+    var self = this;
+    if (!this._simKeyBound) {
+      document.addEventListener('keydown', function(e) {
+        // Only handle when simulator tab is active
+        var simTab = document.getElementById('morse-tab-simulator');
+        if (simTab && simTab.classList.contains('active')) {
+          self.input.onKeyDown(e);
+        }
+      });
+      document.addEventListener('keyup', function(e) {
+        var simTab = document.getElementById('morse-tab-simulator');
+        if (simTab && simTab.classList.contains('active')) {
+          self.input.onKeyUp(e);
+        }
+      });
+      this._simKeyBound = true;
+    }
+    
+    // Reset state
+    this.simState.decoded = '';
+    this.simState.rawBuffer = '';
+    this.simState.morseBuffer = '';
+    this.simState.log = [];
+    this.simState.pressed = false;
+    if (this.simState.gapTimer) { clearTimeout(this.simState.gapTimer); this.simState.gapTimer = null; }
+  },
+  
+  renderArena: function() {
+    var best = App.store.getMorseBestScore();
+    var recordEl = document.getElementById('arena-best-record');
+    
+    if (best.score > 0) {
+      recordEl.innerHTML = '<div style="color:var(--accent);font-family:var(--font-mono)">';
+      recordEl.innerHTML += '分数: <strong>' + best.score + '</strong> · ';
+      recordEl.innerHTML += 'WPM: <strong>' + best.wpm + '</strong> · ';
+      recordEl.innerHTML += '正确率: <strong>' + best.accuracy + '%</strong>';
+      recordEl.innerHTML += '</div>';
+      recordEl.innerHTML += '<div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">' + best.date + '</div>';
+    } else {
+      recordEl.textContent = '暂无记录';
+    }
+    
+    this.resetArena();
+  },
+  
+  resetArena: function() {
+    this.arenaState.running = false;
+    this.arenaState.timeLeft = 60;
+    this.arenaState.score = 0;
+    this.arenaState.correct = 0;
+    this.arenaState.total = 0;
+    this.arenaState.currentChar = '';
+    
+    if (this.arenaState.timer) {
+      clearInterval(this.arenaState.timer);
+      this.arenaState.timer = null;
+    }
+    
+    document.getElementById('arena-timer').textContent = '60';
+    document.getElementById('arena-timer').className = 'arena-timer';
+    document.getElementById('arena-score').textContent = '0';
+    document.getElementById('arena-correct').textContent = '0';
+    document.getElementById('arena-total').textContent = '0';
+    document.getElementById('arena-morse-display').textContent = '准备开始...';
+    document.getElementById('arena-input').value = '';
+    document.getElementById('arena-input').disabled = true;
+    document.getElementById('arena-start-btn').textContent = '开始挑战';
+    document.getElementById('arena-start-btn').onclick = function() { MorseModule.startArena(); };
+  },
+  
+  startArena: function() {
+    this.arenaState.wpm = parseInt(document.getElementById('arena-wpm').value);
+    this.arenaState.charset = document.getElementById('arena-charset').value;
+    this.arenaState.running = true;
+    this.arenaState.timeLeft = 60;
+    this.arenaState.score = 0;
+    this.arenaState.correct = 0;
+    this.arenaState.total = 0;
+    
+    document.getElementById('arena-start-btn').textContent = '挑战中...';
+    document.getElementById('arena-start-btn').disabled = true;
+    document.getElementById('arena-input').disabled = false;
+    document.getElementById('arena-input').focus();
+    
+    this.nextArenaChar();
+    this.startArenaTimer();
+  },
+  
+  startArenaTimer: function() {
+    var self = this;
+    this.arenaState.timer = setInterval(function() {
+      if (!self.arenaState.running) return;
+      
+      self.arenaState.timeLeft--;
+      var timerEl = document.getElementById('arena-timer');
+      timerEl.textContent = self.arenaState.timeLeft;
+      
+      if (self.arenaState.timeLeft <= 10) {
+        timerEl.classList.add('danger');
+        timerEl.classList.remove('warning');
+      } else if (self.arenaState.timeLeft <= 30) {
+        timerEl.classList.add('warning');
+      }
+      
+      if (self.arenaState.timeLeft <= 0) {
+        self.endArena();
+      }
+    }, 1000);
+  },
+  
+  nextArenaChar: function() {
+    var chars = '';
+    if (this.arenaState.charset === 'letters') {
+      chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    } else if (this.arenaState.charset === 'numbers') {
+      chars = '0123456789';
+    } else {
+      chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    }
+    
+    var ch = chars[Math.floor(Math.random() * chars.length)];
+    this.arenaState.currentChar = ch;
+    
+    document.getElementById('arena-morse-display').textContent = '播放中...';
+    document.getElementById('arena-input').value = '';
+    
+    this.audio.playCode(App.morseTable[ch], this.arenaState.wpm);
+  },
+  
+  checkArenaAnswer: function(e) {
+    if (e.key !== 'Enter') return;
+    if (!this.arenaState.running) return;
+    
+    var input = document.getElementById('arena-input').value.trim().toUpperCase();
+    if (!input || !this.arenaState.currentChar) return;
+    
+    this.arenaState.total++;
+    var isCorrect = input === this.arenaState.currentChar;
+    
+    if (isCorrect) {
+      this.arenaState.correct++;
+      this.arenaState.score += 10;
+      document.getElementById('arena-morse-display').textContent = '✓';
+      document.getElementById('arena-morse-display').style.color = 'var(--green)';
+    } else {
+      this.arenaState.score -= 5;
+      document.getElementById('arena-morse-display').textContent = '✗ (应为: ' + this.arenaState.currentChar + ')';
+      document.getElementById('arena-morse-display').style.color = 'var(--red)';
+    }
+    
+    document.getElementById('arena-score').textContent = this.arenaState.score;
+    document.getElementById('arena-correct').textContent = this.arenaState.correct;
+    document.getElementById('arena-total').textContent = this.arenaState.total;
+    
+    setTimeout(function() {
+      document.getElementById('arena-morse-display').style.color = '';
+      MorseModule.nextArenaChar();
+    }, 500);
+  },
+  
+  endArena: function() {
+    this.arenaState.running = false;
+    if (this.arenaState.timer) {
+      clearInterval(this.arenaState.timer);
+      this.arenaState.timer = null;
+    }
+    
+    var accuracy = this.arenaState.total > 0 ? Math.round(this.arenaState.correct / this.arenaState.total * 100) : 0;
+    var record = {
+      score: this.arenaState.score,
+      wpm: this.arenaState.wpm,
+      accuracy: accuracy,
+      date: new Date().toLocaleDateString('zh-CN')
+    };
+    
+    App.store.saveMorseBestScore(record);
+    
+    // Add to leaderboard
+    var nickname = App.store.getNickname();
+    if (!nickname) {
+      nickname = '匿名玩家';
+    }
+    App.store.addToLeaderboard(nickname, this.arenaState.score, accuracy, 'morse');
+    
+    document.getElementById('arena-morse-display').textContent = '挑战结束！';
+    document.getElementById('arena-morse-display').style.color = 'var(--accent)';
+    document.getElementById('arena-input').disabled = true;
+    document.getElementById('arena-start-btn').textContent = '再来一次';
+    document.getElementById('arena-start-btn').disabled = false;
+    document.getElementById('arena-start-btn').onclick = function() { MorseModule.resetArena(); MorseModule.startArena(); };
+    
+    var recordEl = document.getElementById('arena-best-record');
+    recordEl.innerHTML = '<div style="color:var(--accent);font-family:var(--font-mono)">';
+    recordEl.innerHTML += '分数: <strong>' + record.score + '</strong> · ';
+    recordEl.innerHTML += 'WPM: <strong>' + record.wpm + '</strong> · ';
+    recordEl.innerHTML += '正确率: <strong>' + record.accuracy + '%</strong>';
+    recordEl.innerHTML += '</div>';
+    recordEl.innerHTML += '<div style="font-size:.8rem;color:var(--muted);margin-top:.3rem">' + record.date + '</div>';
+  },
+  
+  playMorse: function(code, wpm) {
+    // Deprecated: use this.audio.playCode instead
+    this.audio.playCode(code, wpm);
+  }
+};
+
+
+</script>
+<script>
 var RadioModule = {
   state: {
     power: false,
@@ -3389,7 +4900,9 @@ var RadioModule = {
   },
 };
 
-/* ===== QSO Module ===== */
+
+</script>
+<script>
 var QsoModule = {
   state: {
     phase: 'select', // select | idle | calling | waiting | responding | done | error
@@ -3483,7 +4996,7 @@ var QsoModule = {
   renderScenarioSelect: function() {
     this.state.phase = 'select';
     var container = document.getElementById('qso-content');
-    var progress = Store.getProgress();
+    var progress = Store.getProgress(App.currentLevel);
     var totalAnswered = progress.totalAnswered || 0;
     var qsoRecords = Store.getQsoRecords();
     
@@ -3530,7 +5043,7 @@ var QsoModule = {
     var sc = this.scenarios.find(function(s) { return s.id === id; });
     if (!sc) return;
     
-    var progress = Store.getProgress();
+    var progress = Store.getProgress(App.currentLevel);
     var totalAnswered = progress.totalAnswered || 0;
     if (sc.locked && totalAnswered < sc.unlockReq) {
       App.toast('需完成至少 ' + sc.unlockReq + ' 题刷题才能解锁此场景');
@@ -3615,7 +5128,7 @@ var QsoModule = {
     }
     
     if (phase === 'rx') {
-      return '<div class="qso-state-icon">🎧</div><div class="qso-state-text rx">接收中</div><div class="qso-state-hint">对方正在回应，请等待...</div>';
+      return '<div class="qso-state-icon">' + Icons.get('headphones', 'icon-accent') + '</div><div class="qso-state-text rx">接收中</div><div class="qso-state-hint">对方正在回应，请等待...</div>';
     }
     
     if (phase === 'done') {
@@ -4005,7 +5518,9 @@ var QsoModule = {
   },
 };
 
-/* ===== FX Module (Visual Effects) ===== */
+
+</script>
+<script>
 var FXModule = {
   // Waterfall Canvas Background
   waterfallCtx: null,
@@ -4231,7 +5746,9 @@ var FXModule = {
   }
 };
 
-/* ===== Icon Helper (for JS rendering) ===== */
+
+</script>
+<script>
 var Icons = {
   _svg: function(name) {
     var paths = {
@@ -4256,7 +5773,6 @@ var Icons = {
     return '<span class="icon ' + cls + '">' + this._svg(name) + '</span>';
   }
 };
-
 /* ===== Init ===== */
 document.addEventListener('DOMContentLoaded', function() {
   App.init();
