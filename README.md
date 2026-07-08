@@ -7,7 +7,6 @@
 <p align="center">
   <img src="https://img.shields.io/badge/题库-3108题-A类683+%7C+B类1143+%7C+C类1282-green?style=flat-square" alt="题库">
   <img src="https://img.shields.io/badge/纯前端-零依赖-orange?style=flat-square" alt="纯前端">
-  <img src="https://img.shields.io/badge/单文件-可离线运行-blue?style=flat-square" alt="单文件">
   <img src="https://img.shields.io/badge/license-MIT-informational?style=flat-square" alt="License">
 </p>
 
@@ -37,17 +36,13 @@
 
 ## 快速开始
 
-**本地运行（需 HTTP 服务器）：**
-
 ```bash
 cd cq-ham-practice
 python3 -m http.server 8080
 # 打开 http://localhost:8080/
 ```
 
-**离线运行（单文件版）：**
-
-直接打开根目录 `CQ-HAM-Practice.html`，无需网络，所有资源已内联。
+> 题库 JSON 通过 fetch 加载，必须通过 HTTP 服务器访问，不支持 `file://` 协议。
 
 ## 技术栈
 
@@ -66,16 +61,13 @@ python3 -m http.server 8080
 ## 项目结构
 
 ```
-├── index.html                # 开发版（引用外部 JSON 题库）
-├── CQ-HAM-Practice.html      # 单文件打包版（全内联，可离线）
-├── cq-ham-practice/
-│   ├── index.html
-│   ├── assets/
-│   │   ├── questions-a.json   # A 类 683 题
-│   │   ├── questions-b.json   # B 类 1143 题
-│   │   └── questions-c.json   # C 类 1282 题
-│   └── _shared/fonts/         # Web 字体
-└── bundle.py                  # 打包脚本
+cq-ham-practice/
+├── index.html                # 主应用（含全部 HTML/CSS/JS）
+├── assets/
+│   ├── questions-a.json      # A 类 683 题
+│   ├── questions-b.json      # B 类 1143 题
+│   └── questions-c.json      # C 类 1282 题
+└── _shared/fonts/            # Web 字体
 ```
 
 ## 浏览器支持
