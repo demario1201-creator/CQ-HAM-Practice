@@ -6,11 +6,19 @@
 
 理论刷题 · 虚拟电台 · 通联模拟 · 摩斯电码竞技场
 
-[![题库](https://img.shields.io/badge/题库-3108题-A类683%20|%20B类1143%20|%20C类1282-22c55e?style=for-the-badge)]()
-[![纯前端](https://img.shields.io/badge/架构-纯前端SPA-0ea5e9?style=for-the-badge)]()
-[![License](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge)]()
+[![Question Bank](https://img.shields.io/badge/Question_Bank-3108-22c55e?style=for-the-badge&labelColor=gray)]()
+[![Pure Frontend](https://img.shields.io/badge/Pure_Frontend-SPA-0ea5e9?style=for-the-badge&labelColor=gray)]()
+[![License](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge&labelColor=gray)]()
 
-<img src="https://raw.githubusercontent.com/github/explore/main/topics/ham-radio/ham-radio.png" alt="Ham Radio" width="120" height="120">
+```
+      📡 .-- .- ...   ...   -.-. .--
+       -.-. --.-     .-- .--
+      ---       ---       ---
+    ))))))    ))))))  ))))))
+   ╔══════════════════════╗
+   ║  CQ CQ CQ de BG1ABC ║
+   ╚══════════════════════╝
+```
 
 </div>
 
