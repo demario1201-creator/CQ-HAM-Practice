@@ -713,11 +713,51 @@ body.tx-active::before{
 .arena-morse-display{font-size:2rem;font-family:var(--font-mono);color:var(--muted);margin-top:1rem;min-height:3rem}
 
 .arena-input-area{display:flex;gap:1rem;justify-content:center;align-items:center;flex-wrap:wrap}
-.arena-input-area .morse-input{width:200px}
+.arena-input-area .morse-input{width:250px;font-size:1.1rem;text-align:center}
+.arena-combo{font-size:1rem;color:var(--amber);font-family:var(--font-mono)}
+.arena-combo .combo-high{color:var(--accent);text-shadow:0 0 8px var(--accent-glow)}
 
 /* ===== Morse Chart Enhanced ===== */
 .morse-chart-toolbar{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}
 .morse-chart-search{flex:1;min-width:150px;padding:.5rem .8rem;border:1px solid var(--rule2);border-radius:6px;background:var(--bg);color:var(--ink);font-family:var(--font-mono);font-size:.85rem}
+
+.morse-settings-group{padding:.5rem 0}
+.morse-setting-row{display:flex;align-items:center;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--rule2)}
+.morse-setting-row:last-child{border-bottom:none}
+.morse-setting-label{min-width:100px;font-size:.85rem;color:var(--ink2)}
+.morse-setting-value{min-width:70px;font-size:.8rem;color:var(--muted);font-family:var(--font-mono);text-align:right}
+.morse-setting-slider{flex:1;height:4px;-webkit-appearance:none;appearance:none;background:var(--rule2);border-radius:2px;outline:none}
+.morse-setting-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer}
+.morse-setting-slider::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:none}
+
+.toggle{position:relative;display:inline-block;width:42px;height:22px;margin-left:auto}
+.toggle input{opacity:0;width:0;height:0}
+.toggle span{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:var(--rule2);border-radius:22px;transition:.2s}
+.toggle span:before{position:absolute;content:"";height:16px;width:16px;left:3px;bottom:3px;background-color:white;border-radius:50%;transition:.2s}
+.toggle input:checked + span{background-color:var(--accent)}
+.toggle input:checked + span:before{transform:translateX(20px)}
+
+.btn-danger{background:var(--red)!important;border-color:var(--red)!important;color:white!important}
+.btn-danger:hover{background:var(--red2)!important}
+
+/* ===== Morse Home Quick Actions ===== */
+.morse-quick-actions{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem;margin-bottom:1.5rem}
+.morse-quick-action{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.5rem;background:var(--bg2);border:1px solid var(--rule2);border-radius:10px;cursor:pointer;transition:all .2s;width:100%}
+.morse-quick-action:hover{border-color:var(--accent);background:var(--bg3);transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,255,136,0.1)}
+.morse-quick-action-icon{width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--rule2);border-radius:10px;color:var(--accent);flex-shrink:0}
+.morse-quick-action-content{flex:1;min-width:0;text-align:left}
+.morse-quick-action-title{font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:.3rem;letter-spacing:.02em}
+.morse-quick-action-desc{font-size:.85rem;color:var(--muted);line-height:1.5}
+.morse-quick-action-arrow{flex-shrink:0;display:inline-flex;align-items:center;color:var(--muted);transition:transform .2s,padding-left .2s;padding-right:1rem}
+.morse-quick-action:hover .morse-quick-action-arrow{transform:translateX(4px);color:var(--accent)}
+
+/* ===== Morse Settings Grid ===== */
+.morse-settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.morse-settings-grid .card{margin:0}
+
+@media (max-width: 768px) {
+  .morse-settings-grid{grid-template-columns:1fr}
+}
 .morse-chart-search:focus{border-color:var(--accent);outline:none;box-shadow:0 0 8px var(--accent-glow)}
 .morse-char-cell{padding:.6rem .3rem;background:var(--bg);border-radius:6px;text-align:center;border:1px solid var(--rule2);cursor:pointer;transition:all .2s;position:relative}
 .morse-char-cell:hover{border-color:var(--accent);transform:translateY(-2px)}
@@ -820,7 +860,7 @@ body.tx-active::before{
 
 /* ===== Icon System ===== */
 .icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
-.icon svg{stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.icon svg{stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:24px;height:24px}
 .icon-sm svg{width:14px;height:14px}
 .icon-md svg{width:18px;height:18px}
 .icon-lg svg{width:22px;height:22px}
@@ -894,8 +934,43 @@ body.tx-active::before{
   .home-stats{grid-template-columns:1fr}
 }
 </style>
-<script>/* lucide.min.js inlined - see CQ-HAM-Practice.html for full content, CDN fallback below */</script>
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+// Fallback icons using emoji in case lucide library fails to load
+window.LUCIDE_FALLBACK = {
+  'radio': '📻',
+  'book-open': '📖',
+  'radio-tower': '📡',
+  'activity': '⚡',
+  'lock': '🔒',
+  'power': '⏻',
+  'settings-2': '⚙️',
+  'chevron-right': '›',
+  'zap': '⚡'
+};
+window.applyLucideFallback = function() {
+  if (window.lucide) return;
+  var elements = document.querySelectorAll('[data-lucide]');
+  elements.forEach(function(el) {
+    if (el.tagName === 'svg') return;
+    var name = el.getAttribute('data-lucide');
+    var emoji = window.LUCIDE_FALLBACK[name] || '●';
+    el.textContent = emoji;
+    el.style.fontStyle = 'normal';
+    el.style.display = 'inline-flex';
+    el.style.alignItems = 'center';
+    el.style.justifyContent = 'center';
+    el.style.lineHeight = '1';
+  });
+};
+// Run fallback check immediately and on load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', window.applyLucideFallback);
+} else {
+  window.applyLucideFallback();
+}
+window.addEventListener('load', window.applyLucideFallback);
+</script>
+<script src="lucide.min.js" onerror="window.applyLucideFallback()"></script>
 </head>
 <body>
 <div id="app">
@@ -1186,14 +1261,25 @@ body.tx-active::before{
     
     <div class="morse-modes">
       <div class="morse-mode-card" onclick="App.navigate('morse/learn')">
-        <div class="morse-mode-icon"><span class="icon icon-accent"><i data-lucide="book-open"></i></span></div>
+        <div class="morse-mode-icon"><span class="icon icon-accent icon-xl"><i data-lucide="book-open"></i></span></div>
         <div class="morse-mode-title">学习模式</div>
         <div class="morse-mode-desc">字符对照表 · 速记技巧 · 分级练习</div>
       </div>
       <div class="morse-mode-card featured" onclick="App.navigate('morse/arena')">
-        <div class="morse-mode-icon"><span class="icon icon-accent"><i data-lucide="zap"></i></span></div>
+        <div class="morse-mode-icon"><span class="icon icon-accent icon-xl"><i data-lucide="zap"></i></span></div>
         <div class="morse-mode-title">限时挑战</div>
         <div class="morse-mode-desc">60秒极限挑战，冲刺高分记录</div>
+      </div>
+    </div>
+    
+    <div class="morse-quick-actions">
+      <div class="morse-quick-action" onclick="App.navigate('morse/settings')">
+        <div class="morse-quick-action-icon"><span class="icon icon-accent"><i data-lucide="settings-2"></i></span></div>
+        <div class="morse-quick-action-content">
+          <div class="morse-quick-action-title">摩斯码设置</div>
+          <div class="morse-quick-action-desc">配置音频、输入、显示参数与数据管理 · 个性化你的学习环境</div>
+        </div>
+        <div class="morse-quick-action-arrow"><span class="icon icon-md icon-muted"><i data-lucide="chevron-right"></i></span></div>
       </div>
     </div>
     
@@ -1225,11 +1311,95 @@ body.tx-active::before{
       <div class="tab" data-tab="practice">分级练习</div>
       <div class="tab" data-tab="simulator">模拟输入</div>
     </div>
-    
     <div id="morse-tab-table" class="tab-content active"></div>
     <div id="morse-tab-tips" class="tab-content"></div>
     <div id="morse-tab-practice" class="tab-content"></div>
     <div id="morse-tab-simulator" class="tab-content"></div>
+  </div>
+</div>
+
+<!-- MORSE SETTINGS VIEW -->
+<div class="view" id="view-morse-settings">
+  <div class="section">
+    <h2 class="section-title">摩斯码设置</h2>
+    <p class="section-desc">配置音频、输入参数、显示选项与数据管理</p>
+    
+    <div class="morse-settings-grid">
+      <div class="card">
+        <div class="card-label">音频设置</div>
+        <div class="morse-settings-group">
+          <div class="morse-setting-row">
+            <span class="morse-setting-label">音量</span>
+            <input type="range" id="morse-setting-volume" min="0" max="100" value="60" class="morse-setting-slider" oninput="MorseModule.settings.setVolume(this.value)">
+            <span class="morse-setting-value" id="morse-setting-volume-val">60%</span>
+          </div>
+          <div class="morse-setting-row">
+            <span class="morse-setting-label">音调频率</span>
+            <input type="range" id="morse-setting-freq" min="300" max="1200" step="10" value="600" class="morse-setting-slider" oninput="MorseModule.settings.setFrequency(this.value)">
+            <span class="morse-setting-value" id="morse-setting-freq-val">600 Hz</span>
+          </div>
+          <div class="morse-setting-row">
+            <span class="morse-setting-label">默认速度</span>
+            <input type="range" id="morse-setting-wpm" min="5" max="40" step="1" value="15" class="morse-setting-slider" oninput="MorseModule.settings.setDefaultWpm(this.value)">
+            <span class="morse-setting-value" id="morse-setting-wpm-val">15 WPM</span>
+          </div>
+          <div class="morse-setting-row">
+            <span class="morse-setting-label">测试音效</span>
+            <button class="btn btn-secondary" onclick="MorseModule.settings.testTone()">播放</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-label">输入设置</div>
+        <div class="morse-settings-group">
+          <div class="morse-setting-row">
+            <span class="morse-setting-label">点划阈值(ms)</span>
+            <input type="range" id="morse-setting-threshold" min="50" max="300" step="10" value="150" class="morse-setting-slider" oninput="MorseModule.settings.setThreshold(this.value)">
+            <span class="morse-setting-value" id="morse-setting-threshold-val">150ms</span>
+          </div>
+          <div class="morse-setting-row">
+            <span class="morse-setting-label">字符间隔(ms)</span>
+            <input type="range" id="morse-setting-char-gap" min="300" max="2000" step="50" value="800" class="morse-setting-slider" oninput="MorseModule.settings.setCharGap(this.value)">
+            <span class="morse-setting-value" id="morse-setting-char-gap-val">800ms</span>
+          </div>
+          <div class="morse-setting-row">
+            <span class="morse-setting-label">单词间隔(ms)</span>
+            <input type="range" id="morse-setting-word-gap" min="1000" max="5000" step="100" value="2000" class="morse-setting-slider" oninput="MorseModule.settings.setWordGap(this.value)">
+            <span class="morse-setting-value" id="morse-setting-word-gap-val">2000ms</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-label">显示设置</div>
+        <div class="morse-settings-group">
+          <div class="morse-setting-row"><span class="morse-setting-label">等宽摩斯字体</span>
+            <label class="toggle"><input type="checkbox" id="morse-setting-mono" checked onchange="MorseModule.settings.setMono(this.checked)"><span></span></label>
+          </div>
+          <div class="morse-setting-row"><span class="morse-setting-label">自动重播</span>
+            <label class="toggle"><input type="checkbox" id="morse-setting-autoreplay" onchange="MorseModule.settings.setAutoReplay(this.checked)"><span></span></label>
+          </div>
+          <div class="morse-setting-row"><span class="morse-setting-label">音效反馈</span>
+            <label class="toggle"><input type="checkbox" id="morse-setting-sfx" checked onchange="MorseModule.settings.setSfx(this.checked)"><span></span></label>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-label">数据管理</div>
+        <div class="morse-settings-group">
+          <div class="morse-setting-row" style="gap:.5rem;flex-wrap:wrap">
+            <button class="btn btn-secondary" onclick="MorseModule.settings.exportData()">导出数据</button>
+            <button class="btn btn-secondary" onclick="MorseModule.settings.importData()">导入数据</button>
+            <button class="btn btn-danger" onclick="MorseModule.settings.resetData()">重置数据</button>
+          </div>
+          <div class="morse-setting-row" style="font-size:.7rem;color:var(--muted);justify-content:center">
+            配置自动保存到本地浏览器
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1250,19 +1420,55 @@ body.tx-active::before{
         <option value="letters">字母</option>
         <option value="numbers">数字</option>
         <option value="mixed" selected>混合</option>
+        <option value="words">单词</option>
+      </select>
+      <select class="filter-select" id="arena-duration">
+        <option value="30">30秒</option>
+        <option value="60" selected>60秒</option>
+        <option value="120">120秒</option>
       </select>
     </div>
     
     <div class="arena-display">
       <div class="arena-timer" id="arena-timer">60</div>
-      <div class="arena-score">分数: <span id="arena-score">0</span></div>
-      <div class="arena-stats">正确: <span id="arena-correct">0</span> / <span id="arena-total">0</span></div>
+      <div style="display:flex;justify-content:center;gap:2rem;margin-top:.5rem">
+        <div class="arena-score">分数: <span id="arena-score">0</span></div>
+        <div class="arena-combo">COMBO: <span id="arena-combo">0</span></div>
+      </div>
+      <div class="arena-stats">正确: <span id="arena-correct">0</span> / <span id="arena-total">0</span> · <span id="arena-wpm-stat">0</span> WPM</div>
       <div class="arena-morse-display" id="arena-morse-display">准备开始...</div>
+      <div id="arena-next-queue" style="font-size:.75rem;color:var(--muted);font-family:var(--font-mono);margin-top:.5rem;min-height:1.2rem"></div>
     </div>
     
     <div class="arena-input-area">
-      <input class="morse-input" id="arena-input" placeholder="输入听到的字符..." disabled onkeyup="MorseModule.checkArenaAnswer(event)">
+      <input class="morse-input" id="arena-input" placeholder="输入听到的内容..." disabled oninput="MorseModule.checkArenaInput(event)">
       <button class="btn btn-primary" id="arena-start-btn" onclick="MorseModule.startArena()">开始挑战</button>
+      <button class="btn btn-secondary" id="arena-pause-btn" style="display:none" onclick="MorseModule.togglePauseArena()">暂停</button>
+    </div>
+    
+    <!-- Pause overlay -->
+    <div id="arena-pause-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:100;display:none;align-items:center;justify-content:center">
+      <div style="text-align:center;background:var(--bg2);padding:2rem;border-radius:12px;border:1px solid var(--rule2)">
+        <div style="font-size:2rem;font-weight:700;color:var(--accent);margin-bottom:1rem">已暂停</div>
+        <button class="btn btn-primary" onclick="MorseModule.togglePauseArena()">继续</button>
+        <button class="btn btn-secondary" style="margin-left:.5rem" onclick="MorseModule.endArena()">结束</button>
+      </div>
+    </div>
+    
+    <!-- Result panel -->
+    <div id="arena-result" style="display:none;margin-top:1.5rem" class="card">
+      <div class="card-label" style="text-align:center;font-size:1.2rem">挑战结果</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:1rem 0">
+        <div style="text-align:center"><div style="font-size:1.5rem;font-weight:700;color:var(--accent);font-family:var(--font-mono)" id="result-score">0</div><div style="font-size:.7rem;color:var(--muted)">SCORE</div></div>
+        <div style="text-align:center"><div style="font-size:1.5rem;font-weight:700;color:var(--accent2);font-family:var(--font-mono)" id="result-accuracy">0%</div><div style="font-size:.7rem;color:var(--muted)">ACCURACY</div></div>
+        <div style="text-align:center"><div style="font-size:1.5rem;font-weight:700;color:var(--amber);font-family:var(--font-mono)" id="result-wpm">0</div><div style="font-size:.7rem;color:var(--muted)">WPM</div></div>
+        <div style="text-align:center"><div style="font-size:1.5rem;font-weight:700;color:var(--green);font-family:var(--font-mono)" id="result-combo">0</div><div style="font-size:.7rem;color:var(--muted)">MAX COMBO</div></div>
+      </div>
+      <div id="result-new-record" style="text-align:center;color:var(--amber);font-weight:700;margin-bottom:.5rem;display:none">🏆 新纪录！</div>
+      <div style="text-align:center">
+        <button class="btn btn-primary" onclick="MorseModule.resetArena();MorseModule.startArena()">再来一次</button>
+        <button class="btn btn-secondary" style="margin-left:.5rem" onclick="MorseModule.resetArena()">返回</button>
+      </div>
     </div>
     
     <div class="card" style="margin-top:1.5rem">
@@ -1646,6 +1852,7 @@ var App = {
     
     // Re-scan for Lucide data-lucide icons after view change
     if (window.lucide) { try { lucide.createIcons(); } catch(e) {} }
+    else if (window.applyLucideFallback) { window.applyLucideFallback(); }
   },
   
   setupTabs: function() {
@@ -2931,14 +3138,22 @@ var MorseModule = {
   },
   arenaState: {
     running: false,
+    paused: false,
     timeLeft: 60,
+    duration: 60,
     score: 0,
     correct: 0,
     total: 0,
     wpm: 15,
     charset: 'mixed',
-    currentChar: '',
-    timer: null
+    currentTarget: '',
+    currentIndex: 0,
+    combo: 0,
+    maxCombo: 0,
+    totalChars: 0,
+    timer: null,
+    queue: [],
+    startTime: 0
   },
   simState: {
     decoded: '',
@@ -3301,6 +3516,8 @@ var MorseModule = {
       this.renderLearn();
     } else if (subRoute === 'arena') {
       this.renderArena();
+    } else if (subRoute === 'settings') {
+      this.renderSettings();
     } else {
       this.renderHome();
     }
@@ -3318,6 +3535,10 @@ var MorseModule = {
   renderLearn: function() {
     this.switchTab(this.currentTab);
     this.setupLearnTabs();
+  },
+  
+  renderSettings: function() {
+    this.settings.load();
   },
   
   setupLearnTabs: function() {
@@ -3896,51 +4117,101 @@ var MorseModule = {
   
   resetArena: function() {
     this.arenaState.running = false;
-    this.arenaState.timeLeft = 60;
+    this.arenaState.paused = false;
+    var duration = parseInt(document.getElementById('arena-duration').value) || 60;
+    this.arenaState.duration = duration;
+    this.arenaState.timeLeft = duration;
     this.arenaState.score = 0;
     this.arenaState.correct = 0;
     this.arenaState.total = 0;
-    this.arenaState.currentChar = '';
+    this.arenaState.combo = 0;
+    this.arenaState.maxCombo = 0;
+    this.arenaState.currentTarget = '';
+    this.arenaState.currentIndex = 0;
+    this.arenaState.totalChars = 0;
+    this.arenaState.queue = [];
+    this.arenaState.startTime = 0;
     
     if (this.arenaState.timer) {
       clearInterval(this.arenaState.timer);
       this.arenaState.timer = null;
     }
     
-    document.getElementById('arena-timer').textContent = '60';
+    document.getElementById('arena-timer').textContent = duration;
     document.getElementById('arena-timer').className = 'arena-timer';
     document.getElementById('arena-score').textContent = '0';
+    document.getElementById('arena-combo').textContent = '0';
+    document.getElementById('arena-combo').className = '';
     document.getElementById('arena-correct').textContent = '0';
     document.getElementById('arena-total').textContent = '0';
+    document.getElementById('arena-wpm-stat').textContent = '0';
     document.getElementById('arena-morse-display').textContent = '准备开始...';
+    document.getElementById('arena-next-queue').textContent = '';
     document.getElementById('arena-input').value = '';
     document.getElementById('arena-input').disabled = true;
     document.getElementById('arena-start-btn').textContent = '开始挑战';
+    document.getElementById('arena-start-btn').style.display = '';
+    document.getElementById('arena-start-btn').disabled = false;
     document.getElementById('arena-start-btn').onclick = function() { MorseModule.startArena(); };
+    document.getElementById('arena-pause-btn').style.display = 'none';
+    document.getElementById('arena-result').style.display = 'none';
+    document.getElementById('arena-pause-overlay').style.display = 'none';
   },
   
   startArena: function() {
     this.arenaState.wpm = parseInt(document.getElementById('arena-wpm').value);
     this.arenaState.charset = document.getElementById('arena-charset').value;
+    var duration = parseInt(document.getElementById('arena-duration').value);
+    this.arenaState.duration = duration;
+    this.arenaState.timeLeft = duration;
     this.arenaState.running = true;
-    this.arenaState.timeLeft = 60;
+    this.arenaState.paused = false;
     this.arenaState.score = 0;
     this.arenaState.correct = 0;
     this.arenaState.total = 0;
+    this.arenaState.combo = 0;
+    this.arenaState.maxCombo = 0;
+    this.arenaState.totalChars = 0;
+    this.arenaState.startTime = Date.now();
+    this.arenaState.queue = [];
     
-    document.getElementById('arena-start-btn').textContent = '挑战中...';
-    document.getElementById('arena-start-btn').disabled = true;
+    // Pre-generate queue
+    this.buildQueue();
+    
+    document.getElementById('arena-start-btn').style.display = 'none';
+    document.getElementById('arena-pause-btn').style.display = '';
     document.getElementById('arena-input').disabled = false;
     document.getElementById('arena-input').focus();
+    document.getElementById('arena-result').style.display = 'none';
     
-    this.nextArenaChar();
+    this.nextArenaTarget();
     this.startArenaTimer();
+  },
+  
+  buildQueue: function() {
+    var count = 20;
+    for (var i = 0; i < count; i++) {
+      this.arenaState.queue.push(this.generateArenaItem());
+    }
+  },
+  
+  generateArenaItem: function() {
+    var cs = this.arenaState.charset;
+    if (cs === 'words') {
+      var words = this.wordBank.level2;
+      return words[Math.floor(Math.random() * words.length)];
+    }
+    var chars = '';
+    if (cs === 'letters') chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    else if (cs === 'numbers') chars = '0123456789';
+    else chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    return chars[Math.floor(Math.random() * chars.length)];
   },
   
   startArenaTimer: function() {
     var self = this;
     this.arenaState.timer = setInterval(function() {
-      if (!self.arenaState.running) return;
+      if (!self.arenaState.running || self.arenaState.paused) return;
       
       self.arenaState.timeLeft--;
       var timerEl = document.getElementById('arena-timer');
@@ -3953,73 +4224,148 @@ var MorseModule = {
         timerEl.classList.add('warning');
       }
       
+      // Update WPM stat
+      var elapsed = (Date.now() - self.arenaState.startTime) / 1000 / 60;
+      if (elapsed > 0) {
+        var wpm = Math.round((self.arenaState.totalChars / 5) / elapsed);
+        document.getElementById('arena-wpm-stat').textContent = wpm;
+      }
+      
       if (self.arenaState.timeLeft <= 0) {
         self.endArena();
       }
     }, 1000);
   },
   
-  nextArenaChar: function() {
-    var chars = '';
-    if (this.arenaState.charset === 'letters') {
-      chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    } else if (this.arenaState.charset === 'numbers') {
-      chars = '0123456789';
-    } else {
-      chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  nextArenaTarget: function() {
+    if (this.arenaState.queue.length < 5) {
+      for (var i = 0; i < 10; i++) {
+        this.arenaState.queue.push(this.generateArenaItem());
+      }
     }
     
-    var ch = chars[Math.floor(Math.random() * chars.length)];
-    this.arenaState.currentChar = ch;
+    var target = this.arenaState.queue.shift();
+    this.arenaState.currentTarget = target;
+    this.arenaState.currentIndex = 0;
     
     document.getElementById('arena-morse-display').textContent = '播放中...';
     document.getElementById('arena-input').value = '';
     
-    this.audio.playCode(App.morseTable[ch], this.arenaState.wpm);
+    this.playTarget(target, this.arenaState.wpm);
+    
+    // Update next queue preview
+    var nextQueue = this.arenaState.queue.slice(0, 5).map(function(t) { return t.length > 1 ? t : t; }).join(' · ');
+    document.getElementById('arena-next-queue').textContent = 'NEXT: ' + nextQueue;
   },
   
-  checkArenaAnswer: function(e) {
-    if (e.key !== 'Enter') return;
-    if (!this.arenaState.running) return;
+  checkArenaInput: function(e) {
+    if (!this.arenaState.running || this.arenaState.paused) return;
     
-    var input = document.getElementById('arena-input').value.trim().toUpperCase();
-    if (!input || !this.arenaState.currentChar) return;
+    var input = document.getElementById('arena-input').value.toUpperCase();
+    var target = this.arenaState.currentTarget;
     
-    this.arenaState.total++;
-    var isCorrect = input === this.arenaState.currentChar;
-    
-    if (isCorrect) {
-      this.arenaState.correct++;
-      this.arenaState.score += 10;
-      document.getElementById('arena-morse-display').textContent = '✓';
-      document.getElementById('arena-morse-display').style.color = 'var(--green)';
-    } else {
-      this.arenaState.score -= 5;
-      document.getElementById('arena-morse-display').textContent = '✗ (应为: ' + this.arenaState.currentChar + ')';
-      document.getElementById('arena-morse-display').style.color = 'var(--red)';
+    // Check if current input matches target prefix
+    if (target.indexOf(input) !== 0) {
+      // Wrong input - shake effect
+      var displayEl = document.getElementById('arena-morse-display');
+      displayEl.textContent = '✗';
+      displayEl.style.color = 'var(--red)';
+      this.handleWrongAnswer();
+      var self = this;
+      setTimeout(function() {
+        displayEl.style.color = '';
+        MorseModule.nextArenaTarget();
+      }, 600);
+      return;
     }
+    
+    if (input.length >= target.length) {
+      // Complete match
+      this.handleCorrectAnswer(target);
+      var self = this;
+      setTimeout(function() {
+        MorseModule.nextArenaTarget();
+      }, 300);
+    }
+  },
+  
+  handleCorrectAnswer: function(target) {
+    this.arenaState.total++;
+    this.arenaState.correct++;
+    this.arenaState.combo++;
+    if (this.arenaState.combo > this.arenaState.maxCombo) {
+      this.arenaState.maxCombo = this.arenaState.combo;
+    }
+    this.arenaState.totalChars += target.length;
+    
+    // Score: base 10 + combo bonus
+    var baseScore = 10 * target.length;
+    var comboBonus = Math.floor(this.arenaState.combo / 5) * 5;
+    this.arenaState.score += baseScore + comboBonus;
+    
+    var displayEl = document.getElementById('arena-morse-display');
+    displayEl.textContent = '✓ +' + (baseScore + comboBonus);
+    displayEl.style.color = 'var(--green)';
+    
+    this.audio.playSuccess();
     
     document.getElementById('arena-score').textContent = this.arenaState.score;
     document.getElementById('arena-correct').textContent = this.arenaState.correct;
     document.getElementById('arena-total').textContent = this.arenaState.total;
     
-    setTimeout(function() {
-      document.getElementById('arena-morse-display').style.color = '';
-      MorseModule.nextArenaChar();
-    }, 500);
+    var comboEl = document.getElementById('arena-combo');
+    comboEl.textContent = this.arenaState.combo;
+    if (this.arenaState.combo >= 10) comboEl.classList.add('combo-high');
+    else comboEl.classList.remove('combo-high');
+  },
+  
+  handleWrongAnswer: function() {
+    this.arenaState.total++;
+    this.arenaState.combo = 0;
+    this.arenaState.score = Math.max(0, this.arenaState.score - 5);
+    
+    this.audio.playError();
+    
+    document.getElementById('arena-score').textContent = this.arenaState.score;
+    document.getElementById('arena-total').textContent = this.arenaState.total;
+    document.getElementById('arena-combo').textContent = '0';
+    document.getElementById('arena-combo').classList.remove('combo-high');
+  },
+  
+  togglePauseArena: function() {
+    if (!this.arenaState.running) return;
+    this.arenaState.paused = !this.arenaState.paused;
+    var overlay = document.getElementById('arena-pause-overlay');
+    var pauseBtn = document.getElementById('arena-pause-btn');
+    
+    if (this.arenaState.paused) {
+      overlay.style.display = 'flex';
+      pauseBtn.textContent = '继续';
+    } else {
+      overlay.style.display = 'none';
+      pauseBtn.textContent = '暂停';
+      document.getElementById('arena-input').focus();
+    }
   },
   
   endArena: function() {
     this.arenaState.running = false;
+    this.arenaState.paused = false;
     if (this.arenaState.timer) {
       clearInterval(this.arenaState.timer);
       this.arenaState.timer = null;
     }
     
     var accuracy = this.arenaState.total > 0 ? Math.round(this.arenaState.correct / this.arenaState.total * 100) : 0;
+    var elapsed = (Date.now() - this.arenaState.startTime) / 1000 / 60;
+    var wpm = elapsed > 0 ? Math.round((this.arenaState.totalChars / 5) / elapsed) : 0;
+    
+    var prevBest = App.store.getMorseBestScore();
+    var isNewRecord = this.arenaState.score > (prevBest.score || 0);
+    
     var record = {
       score: this.arenaState.score,
-      wpm: this.arenaState.wpm,
+      wpm: wpm,
       accuracy: accuracy,
       date: new Date().toLocaleDateString('zh-CN')
     };
@@ -4028,18 +4374,25 @@ var MorseModule = {
     
     // Add to leaderboard
     var nickname = App.store.getNickname();
-    if (!nickname) {
-      nickname = '匿名玩家';
-    }
+    if (!nickname) nickname = '匿名玩家';
     App.store.addToLeaderboard(nickname, this.arenaState.score, accuracy, 'morse');
+    
+    // Show result panel
+    document.getElementById('result-score').textContent = this.arenaState.score;
+    document.getElementById('result-accuracy').textContent = accuracy + '%';
+    document.getElementById('result-wpm').textContent = wpm;
+    document.getElementById('result-combo').textContent = this.arenaState.maxCombo;
+    document.getElementById('result-new-record').style.display = isNewRecord ? 'block' : 'none';
+    document.getElementById('arena-result').style.display = 'block';
     
     document.getElementById('arena-morse-display').textContent = '挑战结束！';
     document.getElementById('arena-morse-display').style.color = 'var(--accent)';
     document.getElementById('arena-input').disabled = true;
-    document.getElementById('arena-start-btn').textContent = '再来一次';
-    document.getElementById('arena-start-btn').disabled = false;
-    document.getElementById('arena-start-btn').onclick = function() { MorseModule.resetArena(); MorseModule.startArena(); };
+    document.getElementById('arena-pause-btn').style.display = 'none';
+    document.getElementById('arena-pause-overlay').style.display = 'none';
+    document.getElementById('arena-next-queue').textContent = '';
     
+    // Update best record
     var recordEl = document.getElementById('arena-best-record');
     recordEl.innerHTML = '<div style="color:var(--accent);font-family:var(--font-mono)">';
     recordEl.innerHTML += '分数: <strong>' + record.score + '</strong> · ';
@@ -4052,6 +4405,175 @@ var MorseModule = {
   playMorse: function(code, wpm) {
     // Deprecated: use this.audio.playCode instead
     this.audio.playCode(code, wpm);
+  },
+  
+  settings: {
+    config: {
+      volume: 0.6,
+      frequency: 600,
+      defaultWpm: 15,
+      threshold: 150,
+      charGap: 800,
+      wordGap: 2000,
+      mono: true,
+      autoReplay: false,
+      sfx: true
+    },
+    
+    load: function() {
+      var saved = localStorage.getItem('morse_settings');
+      if (saved) {
+        try {
+          var s = JSON.parse(saved);
+          Object.assign(this.config, s);
+        } catch(e) {}
+      }
+      this.applyToUI();
+    },
+    
+    save: function() {
+      localStorage.setItem('morse_settings', JSON.stringify(this.config));
+    },
+    
+    applyToUI: function() {
+      var c = this.config;
+      var vol = document.getElementById('morse-setting-volume');
+      var freq = document.getElementById('morse-setting-freq');
+      var wpm = document.getElementById('morse-setting-wpm');
+      var thr = document.getElementById('morse-setting-threshold');
+      var cg = document.getElementById('morse-setting-char-gap');
+      var wg = document.getElementById('morse-setting-word-gap');
+      var mono = document.getElementById('morse-setting-mono');
+      var ar = document.getElementById('morse-setting-autoreplay');
+      var sfx = document.getElementById('morse-setting-sfx');
+      
+      if (vol) { vol.value = c.volume * 100; document.getElementById('morse-setting-volume-val').textContent = Math.round(c.volume * 100) + '%'; }
+      if (freq) { freq.value = c.frequency; document.getElementById('morse-setting-freq-val').textContent = c.frequency + ' Hz'; }
+      if (wpm) { wpm.value = c.defaultWpm; document.getElementById('morse-setting-wpm-val').textContent = c.defaultWpm + ' WPM'; }
+      if (thr) { thr.value = c.threshold; document.getElementById('morse-setting-threshold-val').textContent = c.threshold + 'ms'; }
+      if (cg) { cg.value = c.charGap; document.getElementById('morse-setting-char-gap-val').textContent = c.charGap + 'ms'; }
+      if (wg) { wg.value = c.wordGap; document.getElementById('morse-setting-word-gap-val').textContent = c.wordGap + 'ms'; }
+      if (mono) mono.checked = c.mono;
+      if (ar) ar.checked = c.autoReplay;
+      if (sfx) sfx.checked = c.sfx;
+      
+      MorseModule.audio.setVolume(c.volume);
+      MorseModule.audio.frequency = c.frequency;
+    },
+    
+    setVolume: function(v) {
+      this.config.volume = v / 100;
+      document.getElementById('morse-setting-volume-val').textContent = v + '%';
+      MorseModule.audio.setVolume(this.config.volume);
+      this.save();
+    },
+    
+    setFrequency: function(v) {
+      this.config.frequency = parseInt(v);
+      document.getElementById('morse-setting-freq-val').textContent = v + ' Hz';
+      MorseModule.audio.frequency = this.config.frequency;
+      this.save();
+    },
+    
+    setDefaultWpm: function(v) {
+      this.config.defaultWpm = parseInt(v);
+      document.getElementById('morse-setting-wpm-val').textContent = v + ' WPM';
+      this.save();
+    },
+    
+    setThreshold: function(v) {
+      this.config.threshold = parseInt(v);
+      document.getElementById('morse-setting-threshold-val').textContent = v + 'ms';
+      MorseModule.input.threshold = this.config.threshold;
+      this.save();
+    },
+    
+    setCharGap: function(v) {
+      this.config.charGap = parseInt(v);
+      document.getElementById('morse-setting-char-gap-val').textContent = v + 'ms';
+      MorseModule.input.charGap = this.config.charGap;
+      this.save();
+    },
+    
+    setWordGap: function(v) {
+      this.config.wordGap = parseInt(v);
+      document.getElementById('morse-setting-word-gap-val').textContent = v + 'ms';
+      MorseModule.input.wordGap = this.config.wordGap;
+      this.save();
+    },
+    
+    setMono: function(v) {
+      this.config.mono = v;
+      this.save();
+    },
+    
+    setAutoReplay: function(v) {
+      this.config.autoReplay = v;
+      this.save();
+    },
+    
+    setSfx: function(v) {
+      this.config.sfx = v;
+      this.save();
+    },
+    
+    testTone: function() {
+      MorseModule.audio.beep(200, this.config.frequency);
+    },
+    
+    exportData: function() {
+      var data = {
+        settings: this.config,
+        bestScore: App.store.getMorseBestScore()
+      };
+      var blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'morse-data-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    },
+    
+    importData: function() {
+      var input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.json';
+      var self = this;
+      input.onchange = function(e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function(ev) {
+          try {
+            var data = JSON.parse(ev.target.result);
+            if (data.settings) {
+              self.config = Object.assign(self.config, data.settings);
+              self.save();
+              self.applyToUI();
+            }
+            alert('导入成功！');
+          } catch(err) {
+            alert('导入失败：文件格式错误');
+          }
+        };
+        reader.readAsText(file);
+      };
+      input.click();
+    },
+    
+    resetData: function() {
+      if (!confirm('确定要重置所有摩斯码相关数据吗？此操作不可撤销！')) return;
+      localStorage.removeItem('morse_settings');
+      localStorage.removeItem('morse_best_score');
+      this.config = {
+        volume: 0.6, frequency: 600, defaultWpm: 15,
+        threshold: 150, charGap: 800, wordGap: 2000,
+        mono: true, autoReplay: false, sfx: true
+      };
+      this.applyToUI();
+      alert('数据已重置');
+    }
   }
 };
 
@@ -5778,6 +6300,7 @@ document.addEventListener('DOMContentLoaded', function() {
   App.init();
   // Initialize Lucide icons after DOM is ready
   if (window.lucide) { try { lucide.createIcons(); } catch(e) {} }
+  else if (window.applyLucideFallback) { window.applyLucideFallback(); }
 });
 </script>
 </body>
