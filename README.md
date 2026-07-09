@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="PixPin_2026-07-09_18-05-45.jpg" alt="CQ火腿练习场" width="200">
+<img src="logo.jpg" alt="CQ 火腿练习场" width="160">
 
 # 📻 CQ 火腿练习场
 
@@ -8,9 +8,9 @@
 
 理论刷题 · 虚拟电台 · 通联模拟 · 摩斯电码竞技场
 
-<img src="https://img.shields.io/badge/Questions-3108-22c55e?style=for-the-badge" alt="Questions">
-<img src="https://img.shields.io/badge/Frontend-Pure_SPA-0ea5e9?style=for-the-badge" alt="Frontend">
-<img src="https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge" alt="License">
+![](https://img.shields.io/badge/Question_Bank-3108-22c55e?style=for-the-badge)
+![](https://img.shields.io/badge/Pure_Frontend-SPA-0ea5e9?style=for-the-badge)
+![](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge)
 
 </div>
 
