@@ -1,24 +1,16 @@
 <div align="center">
 
+<img src="PixPin_2026-07-09_18-05-45.jpg" alt="CQ火腿练习场" width="200">
+
 # 📻 CQ 火腿练习场
 
 **面向业余无线电爱好者的沉浸式学习平台**
 
 理论刷题 · 虚拟电台 · 通联模拟 · 摩斯电码竞技场
 
-[![Question Bank](https://img.shields.io/badge/Question_Bank-3108-22c55e?style=for-the-badge&labelColor=gray)]()
-[![Pure Frontend](https://img.shields.io/badge/Pure_Frontend-SPA-0ea5e9?style=for-the-badge&labelColor=gray)]()
-[![License](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge&labelColor=gray)]()
-
-```
-      📡 .-- .- ...   ...   -.-. .--
-       -.-. --.-     .-- .--
-      ---       ---       ---
-    ))))))    ))))))  ))))))
-   ╔══════════════════════╗
-   ║  CQ CQ CQ de BG1ABC ║
-   ╚══════════════════════╝
-```
+<img src="https://img.shields.io/badge/Questions-3108-22c55e?style=for-the-badge" alt="Questions">
+<img src="https://img.shields.io/badge/Frontend-Pure_SPA-0ea5e9?style=for-the-badge" alt="Frontend">
+<img src="https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge" alt="License">
 
 </div>
 
